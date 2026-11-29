@@ -1,729 +1,459 @@
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1017">
-  <meta name="description" content="Anna Sehgal's interactive terminal portfolio">
+  <meta name="description" content="Anna Sehgal's interactive terminal portfolio: research, AI, and software projects.">
   <title>Anna Sehgal | Terminal Portfolio</title>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0b1017;
-      --panel: #111923;
-      --bar: #18222f;
-      --border: #2c3949;
-      --text: #dce6f2;
-      --muted: #93a3b8;
-      --green: #8beaac;
-      --blue: #83c7ff;
-      --yellow: #e9ca83;
-      --red: #f29ca3;
+      --bg: #0b1017; --panel: #111923; --bar: #192330;
+      --border: #2c3a4a; --text: #e0e8f3; --muted: #98a9bb;
+      --accent: #8beaac; --blue: #86caff; --yellow: #f5cb8e;
+      --error: #ffa3ac;
     }
-
     * { box-sizing: border-box; }
-
     body {
-      margin: 0;
-      min-height: 100vh;
-      padding: 24px 14px;
-      display: grid;
-      place-items: center;
-      background: radial-gradient(ellipse at top, #1a293a, var(--bg) 65%);
-      color: var(--text);
-      font: 14px/1.65 SFMono-Regular, Menlo, Consolas, monospace;
+      margin: 0; min-height: 100svh; padding: 24px 12px; display: grid;
+      place-items: center; background: radial-gradient(ellipse at top, #1a293b, var(--bg) 70%);
+      color: var(--text); font: 14px/1.6 "SFMono-Regular", Menlo, Consolas, monospace;
     }
-
-    .terminal {
-      width: min(100%, 850px);
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      overflow: hidden;
-      box-shadow: 0 25px 70px #0009;
-    }
-
-    .bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 16px;
-      background: var(--bar);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-    }
-
-    .red-dot { background: #ff5f57; }
-    .yellow-dot { background: #febc2e; }
+    .terminal { width: min(100%, 940px); overflow: hidden; border: 1px solid var(--border);
+      border-radius: 14px; background: var(--panel); box-shadow: 0 28px 75px #0009; }
+    .bar { padding: 12px 15px; display: flex; gap: 8px; align-items: center;
+      border-bottom: 1px solid var(--border); background: var(--bar); }
+    .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .red-dot { background: #ff5f57; } .yellow-dot { background: #febc2e; }
     .green-dot { background: #28c840; }
-
-    .bar-title {
-      flex: 1;
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
+    .bar-title { flex: 1; padding-right: 57px; color: var(--muted);
+      text-align: center; font-size: 12px; }
     .screen { padding: 24px; }
-
-    #output {
-      min-height: 320px;
-      max-height: 65vh;
-      overflow: auto;
-      overflow-wrap: anywhere;
-      scrollbar-color: var(--border) transparent;
+    #output { min-height: 380px; max-height: 65svh; overflow-y: auto;
+      scrollbar-color: var(--border) transparent; overflow-wrap: anywhere; }
+    .login { color: var(--muted); margin-bottom: 20px; }
+    .system { display: flex; align-items: center; flex-wrap: wrap; gap: 26px; margin: 0 0 22px; }
+    .logo {
+      white-space: pre; flex: none; margin: 0; font: bold 20px/1.14 monospace;
+      background: linear-gradient(155deg, #7bd9ff 10%, #a79cff 40%, #ff91c8 70%, #ffca84 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 0 10px #b9a0ff25);
     }
-
-    .login {
-      color: var(--muted);
-      margin-bottom: 18px;
+    .specs { font-size: 13px; line-height: 1.75; }
+    .spec-title { color: var(--blue); font-weight: bold; }
+    .key,.prompt { color: var(--accent); }
+    .muted { color: var(--muted); } .error { color: var(--error); }
+    .entry { margin: 14px 0 3px; }
+    .result { margin: 3px 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .listing { display: flex; flex-wrap: wrap; gap: 5px 20px; margin: 6px 0 12px; }
+    .item { border: 0; background: none; padding: 0; text-align: left; font: inherit;
+      color: var(--text); cursor: pointer; }
+    .item.directory { color: var(--blue); }
+    .item.link { color: var(--yellow); }
+    .item:hover, .url:hover { text-decoration: underline; }
+    .url { color: var(--blue); overflow-wrap: anywhere; }
+    .instruction { color: var(--muted); font-size: 12px; margin: 0 0 10px; }
+    .command-line { display: flex; align-items: baseline; gap: 8px; }
+    .command-line label { flex: none; white-space: nowrap; }
+    .command-line input { min-width: 0; flex: 1; border: 0; outline: 0; padding: 0;
+      background: transparent; color: var(--text); font: inherit; caret-color: var(--accent); }
+    .hint { border-top: 1px solid var(--border); padding-top: 13px; margin-top: 18px;
+      color: var(--muted); font-size: 12px; }
+    kbd { border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; }
+    @media(max-width: 700px) {
+      body { padding: 9px; font-size: 12px; }
+      .screen { padding: 15px; }
+      .logo { font-size: 14px; }
+      .system { gap: 12px; }
+      .specs { font-size: 11px; }
+      .command-line { gap: 5px; }
+      .bar-title { padding-right: 35px; }
+      #output { max-height: 75svh; }
     }
-
-    .system {
-      display: grid;
-      grid-template-columns: max-content minmax(0, 1fr);
-      align-items: center;
-      gap: 24px;
-      margin-bottom: 22px;
-    }
-
-    .apple {
-      color: var(--green);
-      font: 11px/1.34 monospace;
-      white-space: pre;
-      margin: 0;
-    }
-
-    .specs {
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    .spec-title {
-      color: var(--blue);
-      font-weight: bold;
-    }
-
-    .key, .prompt { color: var(--green); }
-    .muted { color: var(--muted); }
-    .entry { margin-bottom: 13px; }
-
-    .result {
-      margin: 3px 0 12px;
-      white-space: pre-wrap;
-    }
-
-    .error { color: var(--red); }
-
-    .files {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px 20px;
-      margin: 5px 0 13px;
-    }
-
-    .file {
-      cursor: pointer;
-      font: inherit;
-      padding: 0;
-      border: 0;
-      background: none;
-      color: var(--text);
-      text-align: left;
-    }
-
-    .file.dir { color: var(--blue); }
-    .file.link { color: var(--yellow); }
-    .file:hover { text-decoration: underline; }
-
-    form {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-    }
-
-    form label { flex: none; }
-
-    form input {
-      background: none;
-      color: var(--text);
-      border: 0;
-      outline: 0;
-      flex: 1;
-      min-width: 0;
-      width: 100%;
-      font: inherit;
-      caret-color: var(--green);
-    }
-
-    .hint {
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 16px;
-      padding-top: 12px;
-    }
-
-    kbd {
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 1px 5px;
-    }
-
-    @media (max-width: 600px) {
-      body { font-size: 12px; padding: 10px; }
-      .screen { padding: 16px; }
-      .system { grid-template-columns: 1fr; gap: 9px; }
-      .apple { font-size: 9px; line-height: 1.15; }
-      .specs { font-size: 12px; }
-      #output { max-height: 72vh; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      * { scroll-behavior: auto !important; }
-    }
+    @media(max-width: 380px) { .logo { font-size: 12px; } }
+    @media(prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
   </style>
 </head>
-
 <body>
-  <main class="terminal" aria-label="Anna Sehgal's interactive terminal portfolio">
-
+  <main class="terminal" aria-label="Anna Sehgal interactive terminal portfolio">
     <div class="bar" aria-hidden="true">
-      <span class="dot red-dot"></span>
-      <span class="dot yellow-dot"></span>
-      <span class="dot green-dot"></span>
-      <span class="bar-title">annasehgal@portfolio — zsh</span>
+      <span class="dot red-dot"></span><span class="dot yellow-dot"></span>
+      <span class="dot green-dot"></span><span class="bar-title">annasehgal@portfolio — zsh</span>
     </div>
-
     <div class="screen">
       <div id="output" role="log" aria-live="polite"></div>
-
-      <form id="command-form" autocomplete="off">
-        <label id="prompt" class="prompt" for="command">
-          annasehgal@portfolio:~ %
-        </label>
-        <input
-          id="command"
-          aria-label="Terminal command"
-          autocapitalize="off"
-          autocomplete="off"
-          spellcheck="false"
-        >
+      <form id="shell" class="command-line" autocomplete="off">
+        <label id="prompt" for="command" class="prompt">annasehgal@portfolio:~ %</label>
+        <input id="command" aria-label="Terminal command" autocomplete="off"
+          autocapitalize="off" autocorrect="off" spellcheck="false">
       </form>
-
-      <div class="hint">
-        Try <kbd>help</kbd>, <kbd>ls</kbd>, <kbd>cd research</kbd>,
-        <kbd>cat tempy.txt</kbd>, or click a folder.
-        ↑↓ recalls commands.
-      </div>
+      <div class="hint">Try <kbd>help</kbd>, <kbd>ls</kbd>, <kbd>cd projects</kbd>,
+        <kbd>tree</kbd>, <kbd>cat about.txt</kbd> · Click folders · ↑↓ history · Tab completion</div>
     </div>
   </main>
-
   <script>
-    // Virtual filesystem: visitors cannot access their real files.
-    const dir = (entries) => ({ type: 'dir', entries });
-    const file = (text, url = null) => ({ type: 'file', text, url });
-
-    const fs = dir({
-      'about.txt': file(
-        "Hi, I'm Anna Sehgal, a CS undergraduate at CSU Chico.\n" +
-        "I enjoy investigating computational problems and improving systems."
-      ),
-
-      'interests.txt': file(
-        'Efficient AI inference · ML systems · parallel computing\n' +
-        'Scientific computing · hardware-aware optimization · robotics'
-      ),
-
-      research: dir({
-        'tempy.txt': file(
-          'TEMPY | Research with Dr. Kun Zhang\n' +
-          'Heat-transfer simulation, performance profiling, numerical validation,\n' +
-          'and machine-learning-based pavement-temperature prediction.'
-        ),
-
-        'fft.txt': file(
-          'Parallel FFT | Ongoing\n' +
-          'Comparing CUDA, OpenMP, and MPI implementations.'
-        ),
-
-        'qaoa.txt': file(
-          'QAOA for Max-Cut | Research with Dr. Jaime Raigoza\n' +
-          'Comparing quantum and classical optimization methods.\n' +
-          'Manuscript being finalized for university conference submission.'
-        ),
-
-        'conservation.txt': file(
-          'Elephant conservation research\n' +
-          'Reinforcement learning and resource-constrained ranger response simulation.'
-        )
+    'use strict';
+    // Read-only virtual filesystem. No command can access a visitor's real machine.
+    const D = entries => ({ type: 'dir', entries });
+    const F = (text, url = null) => ({ type: 'file', text, url });
+    const GH = 'https://github.com/annasehgal/';
+    const fs = D({
+      'about.txt': F('Anna Sehgal | Computer Science, California State University, Chico\nUndergraduate researcher interested in efficient AI systems and scientific computing.\nI like investigating bottlenecks, understanding algorithms, and testing improvements.'),
+      'interests.txt': F('Efficient AI inference | Parallel & numerical computing | ML systems\nHardware-aware optimization | Local/cloud execution | Robotics & autonomy'),
+      'experience.txt': F('Undergraduate Research Assistant | Chico State Enterprises\nBreak Through Tech AI Fellow | Cornell Tech\nPresident | ACM-W, CSU Chico\nFormer Instructional Student Assistant | CSCI 311'),
+      'start-here.txt': F('Welcome! Browse research/ and projects/ to explore my work.\nUse: ls, cd projects, tree, cat <file>, open <file>, or help.\nAll terminal commands are simulated in your browser.'),
+      research: D({
+        'tempy.txt': F('TEMPY | Dr. Kun Zhang\nNumerical heat-transfer modeling, profiling, simulation optimization,\noutput validation, and ML-based pavement-temperature prediction.'),
+        'parallel-fft.txt': F('Parallel FFT | Ongoing\nExploring CUDA, OpenMP, and MPI implementations and performance tradeoffs.', GH + 'final-parallel-project'),
+        'qaoa-maxcut.txt': F('QAOA for Max-Cut | Dr. Jaime Raigoza\nQuantum vs. classical approximation methods; effects of circuit depth,\nnoise, and optimization. Manuscript being finalized for conference submission.', GH + 'qaoa-implementation'),
+        'elephant-conservation.txt': F('Elephant conservation research | Dr. Sam Siewert\nPPO reinforcement learning simulation and resource-constrained ranger-response decisions.'),
+        'git-quality-ai.txt': F('AI for Git commit-quality assessment | Dr. Kevin Buffardi\nComparing model assessments, output consistency, and evaluation reliability.'),
+        'scientific-ml.txt': F('Scientific ML | Dr. Kun Zhang\nRandom Forest, XGBoost, CatBoost, lagged weather features, and\nexploratory work on physics-informed neural networks.')
       }),
-
-      projects: dir({
-        'takemeter.txt': file(
-          'TakeMeter | DistilBERT fine-tuning and evaluation.\n' +
-          'Type: open takemeter.txt',
-          'https://github.com/annasehgal/ai201-project3-takemeter-starter-v2026'
-        ),
-
-        'provenance-guard.txt': file(
-          'Provenance Guard | GPT-2 perplexity, stylometry, and robustness testing.\n' +
-          'Type: open provenance-guard.txt',
-          'https://github.com/annasehgal/ai201-project4-provenance-guard-starter-v2026'
-        ),
-
-        'rag.txt': file(
-          'The Unofficial Guide | Retrieval-augmented QA with embeddings,\n' +
-          'chunking, relevance thresholds, and source attribution.'
-        ),
-
-        'ml.txt': file(
-          'Applied ML | Classification, neural networks, feature engineering,\n' +
-          'validation, and Break Through Tech AI research.'
-        )
+      projects: D({
+        'readme.txt': F('Explore projects by area:\n  ai201/             LLMs, agents, transformers, robustness\n  machine-learning/  Model development and evaluation\n  systems/           Parallel FFT, PageRank, algorithms\n  software/          Applications and tooling\n  security/          Security-related projects\n\nRun: cd ai201  (while inside projects/)'),
+        ai201: D({
+          'rulesbot-rag.txt': F('RulesBot / The Unofficial Guide | CodePath AI201\nRetrieval-augmented QA, embeddings, chunking, and grounded answers.', GH + 'ai201-lab1-rulesbot-starter'),
+          'fitfindr.txt': F('FitFindr | CodePath AI201\nAgent workflows with tools, retries, failure handling, and token/latency observations.', GH + 'ai201-project2-fitfindr-starter-v2026'),
+          'takemeter.txt': F('TakeMeter | CodePath AI201\nFine-tuned DistilBERT and analyzed class-level errors, validation, and training choices.', GH + 'ai201-project3-takemeter-starter-v2026'),
+          'provenance-guard.txt': F('Provenance Guard | CodePath AI201\nGPT-2 perplexity and stylometry-based detection; adversarial testing,\nfalse positives, threshold tradeoffs, and review workflows.', GH + 'ai201-project4-provenance-guard-starter-v2026')
+        }),
+        'machine-learning': D({
+          'census-classification.txt': F('Census Income Classification\nLogistic regression vs. TensorFlow/Keras neural network; overfitting,\naccuracy, F1, and model complexity.', GH + 'census-income-classification'),
+          'state-street.txt': F('Break Through Tech AI | State Street challenge\nTeam ML project: preprocessing, feature engineering, validation,\nand recommendation/prediction workflows.', GH + 'statestreet_project_notes'),
+          'ml-lifecycle.txt': F('ML Life Cycle, Evaluation & Deployment\nCoursework and experimentation with machine-learning workflows.', GH + 'ml-life-cycle-evaluation-deployment'),
+          'scientific-ml.txt': F('Pavement Temperature Prediction\nRegression experiments and time-aware feature engineering\nwithin TEMPY scientific research.')
+        }),
+        systems: D({
+          'parallel-fft.txt': F('Parallel FFT | Numerical Methods & Parallel Programming\nCUDA, OpenMP, MPI; work in progress.', GH + 'final-parallel-project'),
+          'pagerank.txt': F('PageRank | C++\nIterative graph ranking, convergence, CSV input/output,\nTop-K results, and NetworkX validation.', GH + 'pagerank-project'),
+          'qaoa-maxcut.txt': F('QAOA | Max-Cut\nQiskit circuits and classical approximation comparison.', GH + 'qaoa-implementation'),
+          'algorithm-practice.txt': F('Algorithm practice | C++\nData structures and algorithm implementations.', GH + 'algorithm-practice'),
+          'ev-route-planner.txt': F('Electric Vehicle Route Planner\nBattery-constrained graph routing and modified Dijkstra pathfinding.')
+        }),
+        software: D({
+          'circlestrategy.txt': F('CircleStrategy\nDjango, PostgreSQL, React, and cloud deployment for a\ncommunity learning and mentorship platform.', GH + 'circlestrategy'),
+          'discord-reminder-bot.txt': F('Discord Reminder Bot\nPython scheduling, management, and reminder delivery.', GH + 'discord-reminder-bot'),
+          'sync.txt': F('Sync | In progress\nSpeech-to-text and subtitle translation experiments with local fallback.'),
+          'mind-quest.txt': F('Mind Quest\nSvelte frontend and authentication for a student wellness application.'),
+          'agro-ai.txt': F('Agro.ai\nPlant identification and gardening advice application.'),
+          'color-vision.txt': F('Color Vision Project\nC++ color-palette analysis and accessibility simulation.')
+        }),
+        security: D({
+          'phishshield.txt': F('PhishShield | Security project', GH + 'PhishShield'),
+          'cybersecurity.txt': F('Cybersecurity interests\nCybersecurity and digital forensics coursework;\nNational Cyber League and collegiate cyber defense experience.')
+        })
       }),
-
-      links: dir({
-        'github.url': file(
-          'https://github.com/annasehgal',
-          'https://github.com/annasehgal'
-        ),
-
-        'portfolio.url': file(
-          'https://annasehgal.github.io',
-          'https://annasehgal.github.io'
-        )
+      links: D({
+        'github.url': F('GitHub | https://github.com/annasehgal', 'https://github.com/annasehgal'),
+        'linkedin.url': F('LinkedIn | https://www.linkedin.com/in/annasehgal', 'https://www.linkedin.com/in/annasehgal'),
+        'portfolio.url': F('Portfolio | https://annasehgal.github.io', 'https://annasehgal.github.io')
       })
     });
 
-    const out = document.getElementById('output');
+    const output = document.getElementById('output');
     const input = document.getElementById('command');
     const prompt = document.getElementById('prompt');
-
     let cwd = [];
+    let previousDir = [];
     const history = [];
-    let historyIndex = 0;
-
-    const pathLabel = () =>
-      cwd.length ? '~/' + cwd.join('/') : '~';
-
-    function updatePrompt() {
-      prompt.textContent = `annasehgal@portfolio:${pathLabel()} %`;
-    }
+    let historyPos = 0;
+    const HOME = '/Users/annasehgal';
+    const commands = ['help','man','ls','cd','pwd','cat','less','head','tail','tree','find',
+      'grep','wc','file','stat','open','date','whoami','id','hostname','uname','echo',
+      'history','clear','neofetch','fastfetch','social','projects','research','which','exit'];
+    const visiblePath = p => p.length ? '~/' + p.join('/') : '~';
+    const fullPath = p => HOME + (p.length ? '/' + p.join('/') : '');
+    const updatePrompt = () => { prompt.textContent = `annasehgal@portfolio:${visiblePath(cwd)} %`; };
 
     function resolve(target = '.') {
-      const parts = target.startsWith('~')
-        ? target.slice(1).split('/')
-        : target.startsWith('/')
-          ? target.split('/')
-          : [...cwd, ...target.split('/')];
-
-      const path = [];
-
-      for (const item of parts) {
-        if (!item || item === '.') continue;
-        if (item === '..') path.pop();
-        else path.push(item);
+      if (typeof target !== 'string') return null;
+      let base = cwd;
+      let rest = target;
+      if (target.startsWith('~')) { base = []; rest = target.slice(1); }
+      else if (target.startsWith('/')) {
+        if (target === '/' || target === HOME || target === HOME + '/') {
+          base = []; rest = '';
+        } else if (target.startsWith(HOME + '/')) {
+          base = []; rest = target.slice(HOME.length + 1);
+        } else return null;
       }
-
+      const parts = [...base];
+      for (const part of rest.split('/')) {
+        if (!part || part === '.') continue;
+        if (part === '..') parts.pop();
+        else parts.push(part);
+      }
       let node = fs;
-
-      for (const item of path) {
-        if (node.type !== 'dir' ||
-            !Object.hasOwn(node.entries, item)) {
-          return null;
-        }
-        node = node.entries[item];
+      for (const part of parts) {
+        if (node.type !== 'dir' || !Object.prototype.hasOwnProperty.call(node.entries, part)) return null;
+        node = node.entries[part];
       }
-
-      return { node, path };
+      return { node, path: parts };
     }
 
-    function line(text, klass = 'result') {
-      const element = document.createElement('div');
-      element.className = klass;
-      element.textContent = text;
-      out.append(element);
-      out.scrollTop = out.scrollHeight;
+    function line(text, className = 'result') {
+      const e = document.createElement('div'); e.className = className;
+      e.textContent = String(text); output.append(e); scrollOutput(); return e;
     }
-
-    function listFiles(node, path) {
-      const row = document.createElement('div');
-      row.className = 'files';
-
-      const entries = Object.entries(node.entries).sort(
-        ([a, x], [b, y]) =>
-          x.type === y.type
-            ? a.localeCompare(b)
-            : x.type === 'dir' ? -1 : 1
-      );
-
+    function scrollOutput() { output.scrollTop = output.scrollHeight; }
+    function showUrl(url) {
+      const e = document.createElement('div'); e.className = 'result';
+      const a = document.createElement('a'); a.href = url; a.target = '_blank';
+      a.rel = 'noopener noreferrer'; a.className = 'url'; a.textContent = url;
+      e.append(a); output.append(e); scrollOutput();
+    }
+    function filenames(node, path, long = false, hidden = false) {
+      const entries = Object.entries(node.entries).sort(([an,a],[bn,b]) =>
+        a.type === b.type ? an.localeCompare(bn) : a.type === 'dir' ? -1 : 1);
+      if (hidden) entries.unshift(['.', D({})], ['..', D({})]);
+      if (long) {
+        const lines = entries.map(([name, child]) =>
+          `${child.type === 'dir' ? 'drwxr-xr-x' : '-rw-r--r--'}  anna  staff  ${name}${child.type === 'dir' ? '/' : ''}`);
+        line(lines.join('\n'));
+        return;
+      }
+      const row = document.createElement('div'); row.className = 'listing';
       for (const [name, child] of entries) {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'file ' +
-          (child.type === 'dir' ? 'dir' : child.url ? 'link' : '');
-
-        button.textContent =
-          name + (child.type === 'dir' ? '/' : '');
-
-        button.addEventListener('click', () => {
-          run(
-            (child.type === 'dir' ? 'cd ' : 'cat ') +
-            '~/' + [...path, name].join('/')
-          );
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'item ' + (child.type === 'dir' ? 'directory' : child.url ? 'link' : '');
+        b.textContent = name + (child.type === 'dir' && name !== '.' && name !== '..' ? '/' : '');
+        b.addEventListener('click', () => {
+          const clicked = name === '.' ? '.' : name === '..' ? '..' : '~/' + [...path, name].join('/');
+          execute((child.type === 'dir' ? 'cd ' : 'cat ') + clicked);
           input.focus();
         });
-
-        row.append(button);
+        row.append(b);
       }
-
-      out.append(row);
-      out.scrollTop = out.scrollHeight;
+      output.append(row); scrollOutput();
     }
-
-    function tree(node, prefix = '') {
-      if (node.type !== 'dir') return '';
-
-      return Object.entries(node.entries)
-        .map(([name, child], i, all) => {
-          const last = i === all.length - 1;
-
-          return prefix +
-            (last ? '└── ' : '├── ') +
-            name +
-            (child.type === 'dir'
-              ? '/\n' +
-                tree(child, prefix + (last ? '    ' : '│   '))
-              : '');
-        })
-        .join('\n');
+    function tree(node, indent = '') {
+      return Object.entries(node.entries).map(([name, child], i, arr) => {
+        const last = i === arr.length - 1;
+        const branch = indent + (last ? '└── ' : '├── ') + name + (child.type === 'dir' ? '/' : '');
+        return branch + (child.type === 'dir' && Object.keys(child.entries).length
+          ? '\n' + tree(child, indent + (last ? '    ' : '│   ')) : '');
+      }).join('\n');
     }
-
-    // Uses the visitor's own laptop/device local time.
+    function walk(node, parts = []) {
+      let found = [];
+      if (node.type === 'dir') for (const [name, child] of Object.entries(node.entries)) {
+        const next = [...parts, name]; found.push({ name, node: child, path: next });
+        found = found.concat(walk(child, next));
+      }
+      return found;
+    }
+    function printFile(node, target, count = null, fromEnd = false) {
+      if (!node || node.type !== 'file') return;
+      const rows = node.text.split('\n');
+      let text = node.text;
+      if (count !== null) text = (fromEnd ? rows.slice(-count) : rows.slice(0, count)).join('\n');
+      line(text);
+      if (node.url && count === null) {
+        showUrl(node.url);
+        line('Use: open ' + target, 'instruction');
+      }
+    }
     function localTimestamp(date = new Date()) {
-      const weekdays = [
-        'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'
-      ];
-
-      const months = [
-        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
-      ];
-
-      const two = (n) => String(n).padStart(2, '0');
-
-      return (
-        `${weekdays[date.getDay()]} ` +
-        `${months[date.getMonth()]} ` +
-        `${two(date.getDate())} ` +
-        `${two(date.getHours())}:` +
-        `${two(date.getMinutes())}:` +
-        `${two(date.getSeconds())}`
-      );
+      const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+      const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const pad = n => String(n).padStart(2,'0');
+      return `${days[date.getDay()]} ${months[date.getMonth()]} ${pad(date.getDate())} ` +
+        `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
     }
-
-    function lineInto(container, text) {
-      const element = document.createElement('div');
-      element.textContent = text;
-      container.append(element);
-    }
-
     function systemInfo() {
-      const section = document.createElement('section');
-      section.className = 'system';
-
-      const art = document.createElement('pre');
-      art.className = 'apple';
-      art.setAttribute('aria-label', 'Apple-inspired ASCII art');
-
-      art.textContent = [
-        "                 'c.",
-        "                ,xNMM.",
-        "              .OMMMMo",
-        "              OMMM0,",
-        "    .;loddo:' loolloddol;.",
-        "  cKMMMMMMMMMMNWMMMMMMMMMM0:",
-        " .KMMMMMMMMMMMMMMMMMMMMMMMWd.",
-        " XMMMMMMMMMMMMMMMMMMMMMMMX.",
-        ";MMMMMMMMMMMMMMMMMMMMMMMM:",
-        ":MMMMMMMMMMMMMMMMMMMMMMMM:",
-        ".MMMMMMMMMMMMMMMMMMMMMMMMX.",
-        " kMMMMMMMMMMMMMMMMMMMMMMMMWd.",
-        " .XMMMMMMMMMMMMMMMMMMMMMMMMMMk",
-        "  .XMMMMMMMMMMMMMMMMMMMMMMMMK.",
-        "    kMMMMMMMMMMMMMMMMMMMMMMd",
-        "     ;KMMMMMMMWXXWMMMMMMMk.",
-        "       .cooc,.    .,coo:."
+      const box = document.createElement('div'); box.className = 'system';
+      const a = document.createElement('pre'); a.className = 'logo';
+      a.setAttribute('aria-label', 'Rainbow ASCII letter A');
+      a.textContent = [
+        '        /\\        ',
+        '       /  \\       ',
+        '      / /\\ \\      ',
+        '     / ____ \\     ',
+        '    /_/    \\_\\    '
       ].join('\n');
-
-      const specs = document.createElement('div');
-      specs.className = 'specs';
-
-      const title = document.createElement('div');
-      title.className = 'spec-title';
-      title.textContent = 'annasehgal@portfolio';
-      specs.append(title);
-
-      lineInto(specs, '----------------------');
-
-      // Static information about Anna's machine/portfolio.
-      const facts = [
-        ['Name', 'Anna Sehgal'],
-        ['OS', 'macOS · arm64'],
-        ['CPU', 'Apple M2 Pro'],
-        ['Memory', '16 GB'],
-        ['Shell', 'zsh'],
-        ['Focus', 'ML systems · parallel computing']
-      ];
-
-      for (const [label, value] of facts) {
-        const item = document.createElement('div');
-        const key = document.createElement('span');
-
-        key.className = 'key';
-        key.textContent = label + ': ';
-
-        item.append(key, document.createTextNode(value));
-        specs.append(item);
+      const specs = document.createElement('div'); specs.className = 'specs';
+      const title = document.createElement('div'); title.className = 'spec-title';
+      title.textContent = 'annasehgal@portfolio'; specs.append(title);
+      for (const item of [
+        '--------------------------',
+        'Name:      Anna Sehgal',
+        'Study:     Computer Science · CSU Chico',
+        'Machine:   Apple M2 Pro · 16 GB (owner)',
+        'Terminal:  zsh-inspired · browser sandbox',
+        'Interests: AI systems · parallel computing'
+      ]) {
+        const e = document.createElement('div'); e.textContent = item;
+        specs.append(e);
       }
-
-      const msg = document.createElement('div');
-      msg.className = 'muted';
-      msg.textContent = 'Type help to explore · ls to browse';
-      specs.append(msg);
-
-      section.append(art, specs);
-      out.append(section);
+      box.append(a,specs); output.append(box); scrollOutput();
     }
 
-    function run(raw) {
-      const command = raw.trim();
-      if (!command) return;
-
-      const entry = document.createElement('div');
-      entry.className = 'entry';
-
-      const ps = document.createElement('span');
-      ps.className = 'prompt';
-      ps.textContent = `annasehgal@portfolio:${pathLabel()} % `;
-
-      entry.append(ps, document.createTextNode(command));
-      out.append(entry);
-
-      history.push(command);
-      historyIndex = history.length;
-
-      const [cmd, ...args] = command.split(/\s+/);
+    // Supports simple quoted arguments, not arbitrary shell expressions or pipes.
+    function tokenize(command) {
+      const parts = [];
+      const regex = /"([^"]*)"|'([^']*)'|(\S+)/g;
+      for (const m of command.matchAll(regex)) parts.push(m[1] ?? m[2] ?? m[3]);
+      return parts;
+    }
+    function execute(raw) {
+      raw = raw.trim(); if (!raw) return;
+      const e = document.createElement('div'); e.className = 'entry';
+      const span = document.createElement('span'); span.className = 'prompt';
+      span.textContent = `annasehgal@portfolio:${visiblePath(cwd)} % `;
+      e.append(span,document.createTextNode(raw)); output.append(e);
+      history.push(raw); historyPos = history.length;
+      const [name, ...args] = tokenize(raw);
+      const cmd = (name || '').toLowerCase();
       const target = args[0] || '.';
       const found = resolve(target);
-
-      switch (cmd.toLowerCase()) {
-
+      switch (cmd) {
         case 'help':
-          line(
-            'Commands:\n' +
-            '  help              show commands\n' +
-            '  ls [path]         list files\n' +
-            '  cd [folder]       change directory\n' +
-            '  cd ..             go up\n' +
-            '  pwd               show path\n' +
-            '  cat <file>        read file\n' +
-            '  tree [path]       show folders\n' +
-            '  open <file>       open project link\n' +
-            '  date              local date and time\n' +
-            '  whoami            about me\n' +
-            '  neofetch          system summary\n' +
-            '  fastfetch         system summary\n' +
-            '  history           command history\n' +
-            '  clear             clear screen\n\n' +
-            'Tip: click folders or press Tab to complete filenames.'
-          );
+          line('Navigation:  ls [-la] [path], cd [path], cd .., cd -, pwd, tree [path], find [path] [name]\n' +
+            'Reading:     cat <file>, less <file>, head [-n N] <file>, tail [-n N] <file>\n' +
+            'Searching:   grep <word> <file|dir>, wc <file>, file <path>, stat <path>\n' +
+            'Links:       open <file>, social\n' +
+            'Terminal:    help, man <command>, whoami, id, date, hostname, uname, which\n' +
+            '             echo <text>, history, clear, neofetch, fastfetch, exit\n' +
+            'Shortcuts:   projects, research\n\n' +
+            'Click blue folders; click a filename to read it. Use Tab to autocomplete.\n' +
+            'This is a safe, read-only virtual terminal—not a real shell.');
           break;
-
-        case 'ls':
-          if (!found) {
-            line(`ls: ${target}: not found`, 'result error');
-          } else if (found.node.type === 'dir') {
-            listFiles(found.node, found.path);
-          } else {
-            line(found.path.at(-1));
-          }
+        case 'man':
+          line(args.length ? `Manual: ${target}\nRun "help" for supported syntax and commands.` : 'man: provide a command');
           break;
-
+        case 'ls': {
+          const flags = args.filter(x => x.startsWith('-'));
+          const requested = args.find(x => !x.startsWith('-')) || '.';
+          const x = resolve(requested);
+          if (!x) line(`ls: ${requested}: No such file or directory`, 'result error');
+          else if (x.node.type === 'file') line(x.path.at(-1));
+          else filenames(x.node, x.path, flags.some(x => x.includes('l')), flags.some(x => x.includes('a')));
+          break;
+        }
         case 'cd': {
-          const dest = resolve(args[0] || '~');
-
-          if (!dest || dest.node.type !== 'dir') {
-            line(`cd: ${args[0] || ''}: not a directory`, 'result error');
-          } else {
-            cwd = dest.path;
+          const requested = args[0] || '~';
+          const x = requested === '-' ? resolve('~/' + previousDir.join('/')) : resolve(requested);
+          if (!x) line(`cd: no such file or directory: ${requested}`, 'result error');
+          else if (x.node.type !== 'dir') line(`cd: not a directory: ${requested}`, 'result error');
+          else { const old = cwd; cwd = x.path; previousDir = old; if (requested === '-') line(fullPath(cwd)); }
+          break;
+        }
+        case 'pwd': line(fullPath(cwd)); break;
+        case 'cat': case 'less': {
+          if (!args.length) { line(`${cmd}: provide a filename`, 'result error'); break; }
+          for (const path of args) {
+            const x = resolve(path);
+            if (!x) line(`${cmd}: ${path}: No such file or directory`, 'result error');
+            else if (x.node.type === 'dir') line(`${cmd}: ${path}: Is a directory (try ls ${path})`, 'result error');
+            else printFile(x.node, path);
           }
           break;
         }
-
-        case 'pwd':
-          line('/home/anna' +
-            (cwd.length ? '/' + cwd.join('/') : ''));
+        case 'head': case 'tail': {
+          let n = 10, p = args[0];
+          if (args[0] === '-n') { n = Math.max(0, Number.parseInt(args[1],10) || 10); p = args[2]; }
+          if (!p) { line(`${cmd}: provide a filename`, 'result error'); break; }
+          const x = resolve(p);
+          if (!x || x.node.type !== 'file') line(`${cmd}: ${p}: Not a file`, 'result error');
+          else printFile(x.node, p, n, cmd === 'tail');
           break;
-
-        case 'cat':
-          if (!args.length) {
-            line('cat: provide a filename', 'result error');
-          } else if (!found || found.node.type !== 'file') {
-            line(`cat: ${target}: file not found`, 'result error');
-          } else {
-            line(found.node.text +
-              (found.node.url
-                ? '\n\nUse open ' + target + ' to visit the project.'
-                : ''));
+        }
+        case 'tree': {
+          const x = resolve(target);
+          if (!x || x.node.type !== 'dir') line(`tree: ${target}: Not a directory`, 'result error');
+          else line(visiblePath(x.path) + '/\n' + tree(x.node));
+          break;
+        }
+        case 'find': {
+          const dirTarget = args[0] || '.';
+          const x = resolve(dirTarget);
+          if (!x || x.node.type !== 'dir') { line(`find: ${dirTarget}: Not a directory`, 'result error'); break; }
+          const match = args[1] || '';
+          const data = walk(x.node, x.path).filter(f => !match || f.name.toLowerCase().includes(match.replaceAll('*','').toLowerCase()));
+          line(data.length ? data.map(f => fullPath(f.path) + (f.node.type === 'dir' ? '/' : '')).join('\n') : '(no matches)');
+          break;
+        }
+        case 'grep': {
+          if (args.length < 2) { line('Usage: grep <text> <file|directory>', 'result error'); break; }
+          const [needle, p] = args;
+          const x = resolve(p);
+          if (!x) { line(`grep: ${p}: No such file or directory`, 'result error'); break; }
+          const files = x.node.type === 'dir'
+            ? walk(x.node, x.path).filter(f => f.node.type === 'file')
+            : [{ path: x.path, node: x.node }];
+          const matches = [];
+          for (const f of files) for (const [i, row] of f.node.text.split('\n').entries()) {
+            if (row.toLowerCase().includes(needle.toLowerCase())) matches.push(`${fullPath(f.path)}:${i+1}: ${row}`);
           }
+          line(matches.length ? matches.join('\n') : '(no matches)');
           break;
-
-        case 'tree':
-          if (!found || found.node.type !== 'dir') {
-            line(`tree: ${target}: not a directory`, 'result error');
-          } else {
-            line(
-              (target === '.' ? pathLabel() : target) +
-              '/\n' + tree(found.node)
-            );
-          }
+        }
+        case 'wc': {
+          if (!args.length || !found || found.node.type !== 'file') line('wc: provide a file', 'result error');
+          else { const t = found.node.text; line(`${t.split('\n').length}  ${t.trim().split(/\s+/).length}  ${t.length}  ${target}`); }
           break;
-
+        }
+        case 'file': case 'stat':
+          if (!args.length || !found) line(`${cmd}: ${target}: Not found`, 'result error');
+          else line(`${target}: ${found.node.type === 'dir' ? 'directory' : found.node.url ? 'text document with a web link' : 'UTF-8 text document'}`);
+          break;
         case 'open':
-          if (!found || found.node.type !== 'file' ||
-              !found.node.url) {
-            line('open: no link found', 'result error');
-          } else {
-            window.open(
-              found.node.url,
-              '_blank',
-              'noopener,noreferrer'
-            );
-            line('Opening ' + found.node.url);
-          }
+          if (!args.length || !found || found.node.type !== 'file' || !found.node.url)
+            line(`open: ${target}: No URL associated with file`, 'result error');
+          else { window.open(found.node.url, '_blank', 'noopener,noreferrer'); line('Opening ' + found.node.url); }
           break;
-
-        case 'date':
-          line(new Date().toString());
-          break;
-
-        case 'whoami':
-          line(
-            'Anna Sehgal · Computer Science @ CSU Chico\n' +
-            'Interested in efficient AI systems, machine learning, ' +
-            'and parallel computing.'
-          );
-          break;
-
-        case 'neofetch':
-        case 'fastfetch':
-          systemInfo();
-          break;
-
-        case 'history':
-          line(
-            history
-              .map((x, i) => `${i + 1}  ${x}`)
-              .join('\n')
-          );
-          break;
-
-        case 'clear':
-          out.replaceChildren();
-          break;
-
+        case 'date': line(new Date().toString()); break;
+        case 'whoami': line('Anna Sehgal | CS @ CSU Chico | ML systems, scientific computing, and parallelism'); break;
+        case 'id': line('uid=501(annasehgal) gid=20(staff)  [simulated]'); break;
+        case 'hostname': line('portfolio'); break;
+        case 'uname': line(args.includes('-a') ? 'Darwin portfolio arm64 (simulated terminal)' : 'Darwin (simulated)'); break;
+        case 'echo': line(args.join(' ')); break;
+        case 'which': line(args.length && commands.includes(args[0]) ? '/usr/bin/' + args[0] + ' (simulated)' : `${target}: not found`); break;
+        case 'history': line(history.map((h,i) => `${String(i+1).padStart(3)}  ${h}`).join('\n')); break;
+        case 'clear': output.replaceChildren(); break;
+        case 'neofetch': case 'fastfetch': systemInfo(); break;
+        case 'social': execute('ls ~/links'); break;
+        case 'projects': execute('cd ~/projects'); execute('ls'); break;
+        case 'research': execute('cd ~/research'); execute('ls'); break;
+        case 'exit': line('This is a browser-based portfolio. You can close the tab to exit.'); break;
         default:
-          line(
-            `${cmd}: command not found. Type help.`,
-            'result error'
-          );
+          line(`${name}: command not found. Type help.`, 'result error');
       }
-
-      updatePrompt();
-      out.scrollTop = out.scrollHeight;
+      updatePrompt(); scrollOutput();
     }
 
-    document.getElementById('command-form')
-      .addEventListener('submit', event => {
-        event.preventDefault();
-        run(input.value);
-        input.value = '';
-      });
-
-    input.addEventListener('keydown', event => {
-      if (event.key === 'ArrowUp') {
-        event.preventDefault();
-
-        if (historyIndex > 0) {
-          input.value = history[--historyIndex];
-        }
-
-      } else if (event.key === 'ArrowDown') {
-        event.preventDefault();
-
-        if (historyIndex < history.length - 1) {
-          input.value = history[++historyIndex];
-        } else {
-          historyIndex = history.length;
-          input.value = '';
-        }
-
-      } else if (event.key === 'Tab') {
-        const tokens = input.value.split(/\s+/);
-
-        if (tokens.length !== 2 ||
-            !['cd', 'ls', 'cat', 'open'].includes(tokens[0])) {
-          return;
-        }
-
-        const partial = tokens[1];
-        const cut = partial.lastIndexOf('/');
-
-        const parent = cut < 0
-          ? ''
-          : partial.slice(0, cut + 1);
-
-        const fragment = cut < 0
-          ? partial
-          : partial.slice(cut + 1);
-
-        const folder = resolve(parent || '.');
-
-        if (!folder || folder.node.type !== 'dir') return;
-
-        const matches = Object.keys(folder.node.entries)
-          .filter(x => x.startsWith(fragment));
-
+    document.getElementById('shell').addEventListener('submit', e => {
+      e.preventDefault(); execute(input.value); input.value = '';
+    });
+    input.addEventListener('keydown', e => {
+      if (e.key === 'ArrowUp') {
+        e.preventDefault(); if (historyPos > 0) input.value = history[--historyPos];
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault(); if (historyPos < history.length - 1) input.value = history[++historyPos];
+        else { historyPos = history.length; input.value = ''; }
+      } else if (e.key === 'Tab') {
+        const tokens = input.value.trimStart().split(/\s+/);
+        if (tokens.length !== 2 || !['cd','ls','cat','open','less','head','tail','tree','file','stat'].includes(tokens[0])) return;
+        const partial = tokens[1]; const pos = partial.lastIndexOf('/');
+        const folderPart = pos < 0 ? '' : partial.slice(0, pos+1);
+        const prefix = pos < 0 ? partial : partial.slice(pos+1);
+        const parent = resolve(folderPart || '.');
+        if (!parent || parent.node.type !== 'dir') return;
+        const matches = Object.keys(parent.node.entries).filter(x => x.startsWith(prefix));
         if (matches.length === 1) {
-          event.preventDefault();
-
-          const name = matches[0];
-
-          input.value =
-            tokens[0] + ' ' +
-            parent + name +
-            (folder.node.entries[name].type === 'dir'
-              ? '/'
-              : '');
+          e.preventDefault(); const name = matches[0];
+          input.value = tokens[0] + ' ' + folderPart + name +
+            (parent.node.entries[name].type === 'dir' ? '/' : '');
         }
       }
     });
 
-    // Dynamic "Last login" greeting.
-    // Every visitor sees their own device's local date and time.
-    line(
-      'Last login: ' + localTimestamp() + ' on ttys001',
-      'login'
-    );
-
+    line('Last login: ' + localTimestamp(new Date()) + ' on ttys001', 'login');
     systemInfo();
+    line('Type help to explore or ls to browse. This is a read-only virtual filesystem.', 'instruction');
     updatePrompt();
   </script>
 </body>
