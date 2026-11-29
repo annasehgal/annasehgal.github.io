@@ -1,2 +1,170 @@
-<h1>Hello, I'm Anna!</h1>
-<p>Portfolio speedrun in progress...</p>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anna Sehgal | Terminal</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --green: #7ee787;
+      --blue: #79c0ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "SFMono-Regular", Consolas, monospace;
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .terminal {
+      width: 100%;
+      max-width: 760px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px #0006;
+    }
+
+    .bar {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .red { background: #ff5f57; }
+    .yellow { background: #febc2e; }
+    .green { background: #28c840; }
+
+    .bar-title {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    main {
+      padding: 28px;
+      line-height: 1.8;
+    }
+
+    .prompt { color: var(--green); }
+    .muted { color: var(--muted); }
+    .file { color: var(--blue); }
+
+    h1 {
+      font-size: clamp(26px, 5vw, 38px);
+      margin: 8px 0 0;
+    }
+
+    h2 {
+      font-size: 17px;
+      color: var(--blue);
+      margin: 0;
+      font-weight: normal;
+    }
+
+    p { margin: 6px 0 20px; }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 17px;
+      background: var(--green);
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    @media (max-width: 500px) {
+      main { padding: 20px; font-size: 13px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cursor { animation: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="terminal">
+    <div class="bar">
+      <span class="dot red"></span>
+      <span class="dot yellow"></span>
+      <span class="dot green"></span>
+      <span class="bar-title">anna@portfolio: ~</span>
+    </div>
+
+    <main>
+      <div class="prompt">anna@chico:~$ whoami</div>
+      <h1>Anna Sehgal</h1>
+      <p class="muted">
+        Computer Science Undergraduate · CSU Chico
+      </p>
+
+      <div class="prompt">anna@chico:~$ cat about.txt</div>
+      <p>
+        Interested in efficient AI systems, machine learning,
+        parallel computing, and hardware-aware optimization.
+        I enjoy understanding computational problems and
+        finding better ways to solve them.
+      </p>
+
+      <div class="prompt">anna@chico:~$ ls research/</div>
+      <p>
+        <span class="file">scientific-computing/</span><br>
+        <span class="file">machine-learning/</span><br>
+        <span class="file">parallel-fft/</span><br>
+        <span class="file">quantum-optimization/</span>
+      </p>
+
+      <div class="prompt">anna@chico:~$ cat experience.txt</div>
+      <p>
+        Undergraduate Research Assistant · CSU Chico<br>
+        Break Through Tech AI Fellow · Cornell Tech<br>
+        President · ACM-W at CSU Chico
+      </p>
+
+      <div class="prompt">anna@chico:~$ cat links.txt</div>
+      <p>
+        <a href="https://github.com/annasehgal"
+           target="_blank" rel="noopener noreferrer">
+          github.com/annasehgal
+        </a>
+      </p>
+
+      <div class="prompt">anna@chico:~$ <span class="cursor"></span></div>
+    </main>
+  </div>
+</body>
+</html>
