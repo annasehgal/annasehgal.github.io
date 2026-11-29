@@ -1,170 +1,730 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Anna Sehgal | Terminal</title>
+  <meta name="theme-color" content="#0b1017">
+  <meta name="description" content="Anna Sehgal's interactive terminal portfolio">
+  <title>Anna Sehgal | Terminal Portfolio</title>
   <style>
     :root {
-      --bg: #0d1117;
-      --panel: #161b22;
-      --border: #30363d;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --green: #7ee787;
-      --blue: #79c0ff;
+      color-scheme: dark;
+      --bg: #0b1017;
+      --panel: #111923;
+      --bar: #18222f;
+      --border: #2c3949;
+      --text: #dce6f2;
+      --muted: #93a3b8;
+      --green: #8beaac;
+      --blue: #83c7ff;
+      --yellow: #e9ca83;
+      --red: #f29ca3;
     }
 
     * { box-sizing: border-box; }
 
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: "SFMono-Regular", Consolas, monospace;
       margin: 0;
       min-height: 100vh;
+      padding: 24px 14px;
       display: grid;
       place-items: center;
-      padding: 24px;
+      background: radial-gradient(ellipse at top, #1a293a, var(--bg) 65%);
+      color: var(--text);
+      font: 14px/1.65 SFMono-Regular, Menlo, Consolas, monospace;
     }
 
     .terminal {
-      width: 100%;
-      max-width: 760px;
+      width: min(100%, 850px);
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 13px;
       overflow: hidden;
-      box-shadow: 0 20px 60px #0006;
+      box-shadow: 0 25px 70px #0009;
     }
 
     .bar {
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
       display: flex;
-      gap: 8px;
       align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      background: var(--bar);
+      border-bottom: 1px solid var(--border);
     }
 
     .dot {
-      width: 12px;
-      height: 12px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
     }
 
-    .red { background: #ff5f57; }
-    .yellow { background: #febc2e; }
-    .green { background: #28c840; }
+    .red-dot { background: #ff5f57; }
+    .yellow-dot { background: #febc2e; }
+    .green-dot { background: #28c840; }
 
     .bar-title {
-      margin-left: auto;
+      flex: 1;
+      text-align: center;
       color: var(--muted);
       font-size: 12px;
     }
 
-    main {
-      padding: 28px;
+    .screen { padding: 24px; }
+
+    #output {
+      min-height: 320px;
+      max-height: 65vh;
+      overflow: auto;
+      overflow-wrap: anywhere;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    .login {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .system {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+
+    .apple {
+      color: var(--green);
+      font: 11px/1.34 monospace;
+      white-space: pre;
+      margin: 0;
+    }
+
+    .specs {
+      font-size: 13px;
       line-height: 1.8;
     }
 
-    .prompt { color: var(--green); }
+    .spec-title {
+      color: var(--blue);
+      font-weight: bold;
+    }
+
+    .key, .prompt { color: var(--green); }
     .muted { color: var(--muted); }
-    .file { color: var(--blue); }
+    .entry { margin-bottom: 13px; }
 
-    h1 {
-      font-size: clamp(26px, 5vw, 38px);
-      margin: 8px 0 0;
+    .result {
+      margin: 3px 0 12px;
+      white-space: pre-wrap;
     }
 
-    h2 {
-      font-size: 17px;
-      color: var(--blue);
-      margin: 0;
-      font-weight: normal;
+    .error { color: var(--red); }
+
+    .files {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 20px;
+      margin: 5px 0 13px;
     }
 
-    p { margin: 6px 0 20px; }
-
-    a {
-      color: var(--blue);
-      text-decoration: none;
+    .file {
+      cursor: pointer;
+      font: inherit;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--text);
+      text-align: left;
     }
 
-    a:hover { text-decoration: underline; }
+    .file.dir { color: var(--blue); }
+    .file.link { color: var(--yellow); }
+    .file:hover { text-decoration: underline; }
 
-    .cursor {
-      display: inline-block;
-      width: 8px;
-      height: 17px;
-      background: var(--green);
-      vertical-align: middle;
-      animation: blink 1s step-end infinite;
+    form {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
     }
 
-    @keyframes blink {
-      50% { opacity: 0; }
+    form label { flex: none; }
+
+    form input {
+      background: none;
+      color: var(--text);
+      border: 0;
+      outline: 0;
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      font: inherit;
+      caret-color: var(--green);
     }
 
-    @media (max-width: 500px) {
-      main { padding: 20px; font-size: 13px; }
+    .hint {
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 16px;
+      padding-top: 12px;
+    }
+
+    kbd {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+    }
+
+    @media (max-width: 600px) {
+      body { font-size: 12px; padding: 10px; }
+      .screen { padding: 16px; }
+      .system { grid-template-columns: 1fr; gap: 9px; }
+      .apple { font-size: 9px; line-height: 1.15; }
+      .specs { font-size: 12px; }
+      #output { max-height: 72vh; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .cursor { animation: none; }
+      * { scroll-behavior: auto !important; }
     }
   </style>
 </head>
 
 <body>
-  <div class="terminal">
-    <div class="bar">
-      <span class="dot red"></span>
-      <span class="dot yellow"></span>
-      <span class="dot green"></span>
-      <span class="bar-title">anna@portfolio: ~</span>
+  <main class="terminal" aria-label="Anna Sehgal's interactive terminal portfolio">
+
+    <div class="bar" aria-hidden="true">
+      <span class="dot red-dot"></span>
+      <span class="dot yellow-dot"></span>
+      <span class="dot green-dot"></span>
+      <span class="bar-title">annasehgal@portfolio — zsh</span>
     </div>
 
-    <main>
-      <div class="prompt">anna@chico:~$ whoami</div>
-      <h1>Anna Sehgal</h1>
-      <p class="muted">
-        Computer Science Undergraduate · CSU Chico
-      </p>
+    <div class="screen">
+      <div id="output" role="log" aria-live="polite"></div>
 
-      <div class="prompt">anna@chico:~$ cat about.txt</div>
-      <p>
-        Interested in efficient AI systems, machine learning,
-        parallel computing, and hardware-aware optimization.
-        I enjoy understanding computational problems and
-        finding better ways to solve them.
-      </p>
+      <form id="command-form" autocomplete="off">
+        <label id="prompt" class="prompt" for="command">
+          annasehgal@portfolio:~ %
+        </label>
+        <input
+          id="command"
+          aria-label="Terminal command"
+          autocapitalize="off"
+          autocomplete="off"
+          spellcheck="false"
+        >
+      </form>
 
-      <div class="prompt">anna@chico:~$ ls research/</div>
-      <p>
-        <span class="file">scientific-computing/</span><br>
-        <span class="file">machine-learning/</span><br>
-        <span class="file">parallel-fft/</span><br>
-        <span class="file">quantum-optimization/</span>
-      </p>
+      <div class="hint">
+        Try <kbd>help</kbd>, <kbd>ls</kbd>, <kbd>cd research</kbd>,
+        <kbd>cat tempy.txt</kbd>, or click a folder.
+        ↑↓ recalls commands.
+      </div>
+    </div>
+  </main>
 
-      <div class="prompt">anna@chico:~$ cat experience.txt</div>
-      <p>
-        Undergraduate Research Assistant · CSU Chico<br>
-        Break Through Tech AI Fellow · Cornell Tech<br>
-        President · ACM-W at CSU Chico
-      </p>
+  <script>
+    // Virtual filesystem: visitors cannot access their real files.
+    const dir = (entries) => ({ type: 'dir', entries });
+    const file = (text, url = null) => ({ type: 'file', text, url });
 
-      <div class="prompt">anna@chico:~$ cat links.txt</div>
-      <p>
-        <a href="https://github.com/annasehgal"
-           target="_blank" rel="noopener noreferrer">
-          github.com/annasehgal
-        </a>
-      </p>
+    const fs = dir({
+      'about.txt': file(
+        "Hi, I'm Anna Sehgal, a CS undergraduate at CSU Chico.\n" +
+        "I enjoy investigating computational problems and improving systems."
+      ),
 
-      <div class="prompt">anna@chico:~$ <span class="cursor"></span></div>
-    </main>
-  </div>
+      'interests.txt': file(
+        'Efficient AI inference · ML systems · parallel computing\n' +
+        'Scientific computing · hardware-aware optimization · robotics'
+      ),
+
+      research: dir({
+        'tempy.txt': file(
+          'TEMPY | Research with Dr. Kun Zhang\n' +
+          'Heat-transfer simulation, performance profiling, numerical validation,\n' +
+          'and machine-learning-based pavement-temperature prediction.'
+        ),
+
+        'fft.txt': file(
+          'Parallel FFT | Ongoing\n' +
+          'Comparing CUDA, OpenMP, and MPI implementations.'
+        ),
+
+        'qaoa.txt': file(
+          'QAOA for Max-Cut | Research with Dr. Jaime Raigoza\n' +
+          'Comparing quantum and classical optimization methods.\n' +
+          'Manuscript being finalized for university conference submission.'
+        ),
+
+        'conservation.txt': file(
+          'Elephant conservation research\n' +
+          'Reinforcement learning and resource-constrained ranger response simulation.'
+        )
+      }),
+
+      projects: dir({
+        'takemeter.txt': file(
+          'TakeMeter | DistilBERT fine-tuning and evaluation.\n' +
+          'Type: open takemeter.txt',
+          'https://github.com/annasehgal/ai201-project3-takemeter-starter-v2026'
+        ),
+
+        'provenance-guard.txt': file(
+          'Provenance Guard | GPT-2 perplexity, stylometry, and robustness testing.\n' +
+          'Type: open provenance-guard.txt',
+          'https://github.com/annasehgal/ai201-project4-provenance-guard-starter-v2026'
+        ),
+
+        'rag.txt': file(
+          'The Unofficial Guide | Retrieval-augmented QA with embeddings,\n' +
+          'chunking, relevance thresholds, and source attribution.'
+        ),
+
+        'ml.txt': file(
+          'Applied ML | Classification, neural networks, feature engineering,\n' +
+          'validation, and Break Through Tech AI research.'
+        )
+      }),
+
+      links: dir({
+        'github.url': file(
+          'https://github.com/annasehgal',
+          'https://github.com/annasehgal'
+        ),
+
+        'portfolio.url': file(
+          'https://annasehgal.github.io',
+          'https://annasehgal.github.io'
+        )
+      })
+    });
+
+    const out = document.getElementById('output');
+    const input = document.getElementById('command');
+    const prompt = document.getElementById('prompt');
+
+    let cwd = [];
+    const history = [];
+    let historyIndex = 0;
+
+    const pathLabel = () =>
+      cwd.length ? '~/' + cwd.join('/') : '~';
+
+    function updatePrompt() {
+      prompt.textContent = `annasehgal@portfolio:${pathLabel()} %`;
+    }
+
+    function resolve(target = '.') {
+      const parts = target.startsWith('~')
+        ? target.slice(1).split('/')
+        : target.startsWith('/')
+          ? target.split('/')
+          : [...cwd, ...target.split('/')];
+
+      const path = [];
+
+      for (const item of parts) {
+        if (!item || item === '.') continue;
+        if (item === '..') path.pop();
+        else path.push(item);
+      }
+
+      let node = fs;
+
+      for (const item of path) {
+        if (node.type !== 'dir' ||
+            !Object.hasOwn(node.entries, item)) {
+          return null;
+        }
+        node = node.entries[item];
+      }
+
+      return { node, path };
+    }
+
+    function line(text, klass = 'result') {
+      const element = document.createElement('div');
+      element.className = klass;
+      element.textContent = text;
+      out.append(element);
+      out.scrollTop = out.scrollHeight;
+    }
+
+    function listFiles(node, path) {
+      const row = document.createElement('div');
+      row.className = 'files';
+
+      const entries = Object.entries(node.entries).sort(
+        ([a, x], [b, y]) =>
+          x.type === y.type
+            ? a.localeCompare(b)
+            : x.type === 'dir' ? -1 : 1
+      );
+
+      for (const [name, child] of entries) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'file ' +
+          (child.type === 'dir' ? 'dir' : child.url ? 'link' : '');
+
+        button.textContent =
+          name + (child.type === 'dir' ? '/' : '');
+
+        button.addEventListener('click', () => {
+          run(
+            (child.type === 'dir' ? 'cd ' : 'cat ') +
+            '~/' + [...path, name].join('/')
+          );
+          input.focus();
+        });
+
+        row.append(button);
+      }
+
+      out.append(row);
+      out.scrollTop = out.scrollHeight;
+    }
+
+    function tree(node, prefix = '') {
+      if (node.type !== 'dir') return '';
+
+      return Object.entries(node.entries)
+        .map(([name, child], i, all) => {
+          const last = i === all.length - 1;
+
+          return prefix +
+            (last ? '└── ' : '├── ') +
+            name +
+            (child.type === 'dir'
+              ? '/\n' +
+                tree(child, prefix + (last ? '    ' : '│   '))
+              : '');
+        })
+        .join('\n');
+    }
+
+    // Uses the visitor's own laptop/device local time.
+    function localTimestamp(date = new Date()) {
+      const weekdays = [
+        'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'
+      ];
+
+      const months = [
+        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+      ];
+
+      const two = (n) => String(n).padStart(2, '0');
+
+      return (
+        `${weekdays[date.getDay()]} ` +
+        `${months[date.getMonth()]} ` +
+        `${two(date.getDate())} ` +
+        `${two(date.getHours())}:` +
+        `${two(date.getMinutes())}:` +
+        `${two(date.getSeconds())}`
+      );
+    }
+
+    function lineInto(container, text) {
+      const element = document.createElement('div');
+      element.textContent = text;
+      container.append(element);
+    }
+
+    function systemInfo() {
+      const section = document.createElement('section');
+      section.className = 'system';
+
+      const art = document.createElement('pre');
+      art.className = 'apple';
+      art.setAttribute('aria-label', 'Apple-inspired ASCII art');
+
+      art.textContent = [
+        "                 'c.",
+        "                ,xNMM.",
+        "              .OMMMMo",
+        "              OMMM0,",
+        "    .;loddo:' loolloddol;.",
+        "  cKMMMMMMMMMMNWMMMMMMMMMM0:",
+        " .KMMMMMMMMMMMMMMMMMMMMMMMWd.",
+        " XMMMMMMMMMMMMMMMMMMMMMMMX.",
+        ";MMMMMMMMMMMMMMMMMMMMMMMM:",
+        ":MMMMMMMMMMMMMMMMMMMMMMMM:",
+        ".MMMMMMMMMMMMMMMMMMMMMMMMX.",
+        " kMMMMMMMMMMMMMMMMMMMMMMMMWd.",
+        " .XMMMMMMMMMMMMMMMMMMMMMMMMMMk",
+        "  .XMMMMMMMMMMMMMMMMMMMMMMMMK.",
+        "    kMMMMMMMMMMMMMMMMMMMMMMd",
+        "     ;KMMMMMMMWXXWMMMMMMMk.",
+        "       .cooc,.    .,coo:."
+      ].join('\n');
+
+      const specs = document.createElement('div');
+      specs.className = 'specs';
+
+      const title = document.createElement('div');
+      title.className = 'spec-title';
+      title.textContent = 'annasehgal@portfolio';
+      specs.append(title);
+
+      lineInto(specs, '----------------------');
+
+      // Static information about Anna's machine/portfolio.
+      const facts = [
+        ['Name', 'Anna Sehgal'],
+        ['OS', 'macOS · arm64'],
+        ['CPU', 'Apple M2 Pro'],
+        ['Memory', '16 GB'],
+        ['Shell', 'zsh'],
+        ['Focus', 'ML systems · parallel computing']
+      ];
+
+      for (const [label, value] of facts) {
+        const item = document.createElement('div');
+        const key = document.createElement('span');
+
+        key.className = 'key';
+        key.textContent = label + ': ';
+
+        item.append(key, document.createTextNode(value));
+        specs.append(item);
+      }
+
+      const msg = document.createElement('div');
+      msg.className = 'muted';
+      msg.textContent = 'Type help to explore · ls to browse';
+      specs.append(msg);
+
+      section.append(art, specs);
+      out.append(section);
+    }
+
+    function run(raw) {
+      const command = raw.trim();
+      if (!command) return;
+
+      const entry = document.createElement('div');
+      entry.className = 'entry';
+
+      const ps = document.createElement('span');
+      ps.className = 'prompt';
+      ps.textContent = `annasehgal@portfolio:${pathLabel()} % `;
+
+      entry.append(ps, document.createTextNode(command));
+      out.append(entry);
+
+      history.push(command);
+      historyIndex = history.length;
+
+      const [cmd, ...args] = command.split(/\s+/);
+      const target = args[0] || '.';
+      const found = resolve(target);
+
+      switch (cmd.toLowerCase()) {
+
+        case 'help':
+          line(
+            'Commands:\n' +
+            '  help              show commands\n' +
+            '  ls [path]         list files\n' +
+            '  cd [folder]       change directory\n' +
+            '  cd ..             go up\n' +
+            '  pwd               show path\n' +
+            '  cat <file>        read file\n' +
+            '  tree [path]       show folders\n' +
+            '  open <file>       open project link\n' +
+            '  date              local date and time\n' +
+            '  whoami            about me\n' +
+            '  neofetch          system summary\n' +
+            '  fastfetch         system summary\n' +
+            '  history           command history\n' +
+            '  clear             clear screen\n\n' +
+            'Tip: click folders or press Tab to complete filenames.'
+          );
+          break;
+
+        case 'ls':
+          if (!found) {
+            line(`ls: ${target}: not found`, 'result error');
+          } else if (found.node.type === 'dir') {
+            listFiles(found.node, found.path);
+          } else {
+            line(found.path.at(-1));
+          }
+          break;
+
+        case 'cd': {
+          const dest = resolve(args[0] || '~');
+
+          if (!dest || dest.node.type !== 'dir') {
+            line(`cd: ${args[0] || ''}: not a directory`, 'result error');
+          } else {
+            cwd = dest.path;
+          }
+          break;
+        }
+
+        case 'pwd':
+          line('/home/anna' +
+            (cwd.length ? '/' + cwd.join('/') : ''));
+          break;
+
+        case 'cat':
+          if (!args.length) {
+            line('cat: provide a filename', 'result error');
+          } else if (!found || found.node.type !== 'file') {
+            line(`cat: ${target}: file not found`, 'result error');
+          } else {
+            line(found.node.text +
+              (found.node.url
+                ? '\n\nUse open ' + target + ' to visit the project.'
+                : ''));
+          }
+          break;
+
+        case 'tree':
+          if (!found || found.node.type !== 'dir') {
+            line(`tree: ${target}: not a directory`, 'result error');
+          } else {
+            line(
+              (target === '.' ? pathLabel() : target) +
+              '/\n' + tree(found.node)
+            );
+          }
+          break;
+
+        case 'open':
+          if (!found || found.node.type !== 'file' ||
+              !found.node.url) {
+            line('open: no link found', 'result error');
+          } else {
+            window.open(
+              found.node.url,
+              '_blank',
+              'noopener,noreferrer'
+            );
+            line('Opening ' + found.node.url);
+          }
+          break;
+
+        case 'date':
+          line(new Date().toString());
+          break;
+
+        case 'whoami':
+          line(
+            'Anna Sehgal · Computer Science @ CSU Chico\n' +
+            'Interested in efficient AI systems, machine learning, ' +
+            'and parallel computing.'
+          );
+          break;
+
+        case 'neofetch':
+        case 'fastfetch':
+          systemInfo();
+          break;
+
+        case 'history':
+          line(
+            history
+              .map((x, i) => `${i + 1}  ${x}`)
+              .join('\n')
+          );
+          break;
+
+        case 'clear':
+          out.replaceChildren();
+          break;
+
+        default:
+          line(
+            `${cmd}: command not found. Type help.`,
+            'result error'
+          );
+      }
+
+      updatePrompt();
+      out.scrollTop = out.scrollHeight;
+    }
+
+    document.getElementById('command-form')
+      .addEventListener('submit', event => {
+        event.preventDefault();
+        run(input.value);
+        input.value = '';
+      });
+
+    input.addEventListener('keydown', event => {
+      if (event.key === 'ArrowUp') {
+        event.preventDefault();
+
+        if (historyIndex > 0) {
+          input.value = history[--historyIndex];
+        }
+
+      } else if (event.key === 'ArrowDown') {
+        event.preventDefault();
+
+        if (historyIndex < history.length - 1) {
+          input.value = history[++historyIndex];
+        } else {
+          historyIndex = history.length;
+          input.value = '';
+        }
+
+      } else if (event.key === 'Tab') {
+        const tokens = input.value.split(/\s+/);
+
+        if (tokens.length !== 2 ||
+            !['cd', 'ls', 'cat', 'open'].includes(tokens[0])) {
+          return;
+        }
+
+        const partial = tokens[1];
+        const cut = partial.lastIndexOf('/');
+
+        const parent = cut < 0
+          ? ''
+          : partial.slice(0, cut + 1);
+
+        const fragment = cut < 0
+          ? partial
+          : partial.slice(cut + 1);
+
+        const folder = resolve(parent || '.');
+
+        if (!folder || folder.node.type !== 'dir') return;
+
+        const matches = Object.keys(folder.node.entries)
+          .filter(x => x.startsWith(fragment));
+
+        if (matches.length === 1) {
+          event.preventDefault();
+
+          const name = matches[0];
+
+          input.value =
+            tokens[0] + ' ' +
+            parent + name +
+            (folder.node.entries[name].type === 'dir'
+              ? '/'
+              : '');
+        }
+      }
+    });
+
+    // Dynamic "Last login" greeting.
+    // Every visitor sees their own device's local date and time.
+    line(
+      'Last login: ' + localTimestamp() + ' on ttys001',
+      'login'
+    );
+
+    systemInfo();
+    updatePrompt();
+  </script>
 </body>
 </html>
