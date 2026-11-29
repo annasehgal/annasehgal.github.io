@@ -1,3 +1,3 @@
 # Whoami
 
-A terminal-based short about me on github pages!
+A interactive terminal-based short about me on github pages!
