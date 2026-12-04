@@ -23,6 +23,8 @@
     }
     .site-nav { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; justify-content: center; gap: 8px; padding: 12px; background: #0b1017eF; border-bottom: 1px solid var(--border); }
     .site-nav a { color: var(--muted); text-decoration: none; padding: 5px 12px; border: 1px solid transparent; border-radius: 5px; }
+    .site-nav .academic-nav { display: inline-flex; align-items: center; gap: 6px; }
+    .site-nav .academic-nav img { width: 16px; height: 16px; }
     .site-nav a[aria-current="page"] { color: var(--accent); border-color: var(--border); background: var(--panel); }
     .site-nav a:focus-visible { outline: 2px solid var(--blue); }
     body { padding-top: 72px; }
@@ -86,11 +88,11 @@
   </style>
 </head>
 <body>
-  <nav class="site-nav" aria-label="Portfolio views"><a href="#terminal" data-view="terminal">Terminal</a><a href="developer.html">Developer</a></nav>
+  <nav class="site-nav" aria-label="Portfolio views"><a href="#terminal" data-view="terminal">Terminal</a><a href="developer.html">Developer</a><a href="academic.html" class="academic-nav"><img src="assets/academic.svg" alt="" aria-hidden="true">Academic</a></nav>
   <main id="terminal" class="terminal" aria-label="Anna Sehgal interactive terminal portfolio">
     <div class="bar" aria-hidden="true">
       <span class="dot red-dot"></span><span class="dot yellow-dot"></span>
-      <span class="dot green-dot"></span><span class="bar-title">annasehgal@portfolio — zsh</span>
+      <span class="dot green-dot"></span><span class="bar-title">annasehgal@portfolio - zsh</span>
     </div>
     <div class="screen">
       <div id="output" role="log" aria-live="polite"></div>
@@ -106,9 +108,9 @@
   <main id="developer" class="developer-view" hidden>
     <header class="dev-hero"><img src="assets/me.png" alt="Anna Sehgal" class="dev-photo"><div><p class="dev-kicker">Computer Science · CSU Chico</p><h1>Anna Sehgal</h1><p class="dev-lede">I build and study software systems, machine learning, and scientific computing.</p><p><a href="mailto:annasehgal05@gmail.com">Email</a><a href="https://www.linkedin.com/in/annasehgal">LinkedIn</a><a href="https://github.com/annasehgal">GitHub</a></p></div></header>
     <section><h2>About</h2><p>I’m a computer science student at California State University, Chico, pursuing minors in cybersecurity, business administration, and marketing. My work spans pavement simulation and scientific machine learning, AI projects, and full-stack software. I’m a Break Through Tech AI Fellow working with State Street, a research assistant at Chico State Enterprises, and a technical intern with ChicoSTART NEXTGEN: Adoptare.</p></section>
-    <section><h2>Research</h2><article><h3>Pavement simulation and scientific ML</h3><p>At Chico State Enterprises, I profile Python pavement-temperature workflows, optimize simulation routines, validate output, and evaluate Random Forest, XGBoost, and CatBoost models on FHWA and weather data. Lagged weather features improved one experiment’s test MAE from 2.56°C to 1.47°C.</p></article><article><h3>QAOA for Max-Cut</h3><p>Implemented QAOA circuits in Python/Qiskit and compared them with the Goemans–Williamson approximation across circuit depths, optimizers, and noise. Conference manuscript in preparation.</p></article></section>
+    <section><h2>Research</h2><article><h3>Pavement simulation and scientific ML</h3><p>At Chico State Enterprises, I profile Python pavement-temperature workflows, optimize simulation routines, validate output, and evaluate Random Forest, XGBoost, and CatBoost models on FHWA and weather data. Lagged weather features improved one experiment’s test MAE from 2.56°C to 1.47°C.</p></article><article><h3>QAOA for Max-Cut</h3><p>Implemented QAOA circuits in Python/Qiskit and compared them with the Goemans-Williamson approximation across circuit depths, optimizers, and noise. Conference manuscript in preparation.</p></article></section>
     <section><h2>Experience</h2><article><h3>Research Assistant · Chico State Enterprises</h3><p>Reduced two simulation workflows from 16 to 6.5 minutes and 53 to 18 minutes; checked roughly 701,000 output cells against a reference.</p></article><article><h3>AI Fellow · State Street / Break Through Tech</h3><p>Built crowdfunding data checks and worked on preprocessing, feature engineering, model comparisons, and interactive evaluation.</p></article><article><h3>Technical Intern · ChicoSTART NEXTGEN: Adoptare</h3><p>Improving a nonprofit Shopify site across security, performance, authentication, and usability.</p></article><article><h3>Instructional Student Assistant · CSU Chico</h3><p>Supported 35+ students with programming labs, algorithms, debugging, and Linux/SSH environments.</p></article></section>
-    <section><h2>Selected projects</h2><ul><li><a href="https://github.com/annasehgal/circlestrategy">CircleStrategy</a> — Django REST, PostgreSQL, React, Docker, and Google Cloud.</li><li><a href="https://github.com/annasehgal/pagerank-project">PageRank</a> — C++ implementation, NetworkX validation, and GitHub Actions tests.</li><li>Operating Systems Performance Study — C threads, Python processes, IPC, and Docker benchmarks; private repository, collaborator access available.</li><li>Parallel FFT — exploring CUDA, OpenMP, and MPI tradeoffs.</li></ul></section>
+    <section><h2>Selected projects</h2><ul><li><a href="https://github.com/annasehgal/circlestrategy">CircleStrategy</a> - Django REST, PostgreSQL, React, Docker, and Google Cloud.</li><li><a href="https://github.com/annasehgal/pagerank-project">PageRank</a> - C++ implementation, NetworkX validation, and GitHub Actions tests.</li><li>Operating Systems Performance Study - C threads, Python processes, IPC, and Docker benchmarks; private repository, collaborator access available.</li><li>Parallel FFT - exploring CUDA, OpenMP, and MPI tradeoffs.</li></ul></section>
     <section><h2>Education & honors</h2><p><strong>California State University, Chico</strong> · B.S. Computer Science, expected May 2027. Minors in Cybersecurity, Business Administration, and Marketing. Planned M.S. enrollment Fall 2027.</p><p>National Cyber League: 7th nationally (Fall 2025); top 100 team (Spring 2026). Chico State Hackathon: 1st (2025), 2nd (2024). ASA NorCal DataFest: Best Visualization (2024, 2025). GrowTECH 2026: third place with Adoptare.</p></section>
     <section><h2>Skills</h2><p>Python, C, C++, TypeScript, JavaScript, SQL, OCaml · scikit-learn, pandas, NumPy, Keras, XGBoost, CatBoost, Qiskit · Linux, Git, Docker, Google Cloud, PostgreSQL, React, Django REST.</p></section>
     <footer>© 2026 Anna Sehgal</footer>
@@ -382,7 +384,7 @@
             '             echo <text>, history, clear, neofetch, fastfetch, exit\n' +
             'Shortcuts:   projects, research\n\n' +
             'Click blue folders; click a filename to read it. Use Tab to autocomplete.\n' +
-            'This is a safe, read-only virtual terminal—not a real shell.');
+            'This is a safe, read-only virtual terminal, not a real shell.');
           break;
         case 'man':
           line(args.length ? `Manual: ${target}\nRun "help" for supported syntax and commands.` : 'man: provide a command');

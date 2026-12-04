@@ -25,7 +25,7 @@ At Chico State Enterprises, I profile Python pavement-temperature workflows, opt
 
 ### QAOA for Max-Cut
 
-Implemented QAOA circuits in Python/Qiskit and compared them with the Goemans–Williamson approximation across circuit depths, optimizers, and noise. Conference manuscript in preparation.
+Implemented QAOA circuits in Python/Qiskit and compared them with the Goemans-Williamson approximation across circuit depths, optimizers, and noise. Conference manuscript in preparation.
 
 ## Experience
 
@@ -47,10 +47,10 @@ Supported 35+ students with programming labs, algorithms, debugging, and Linux/S
 
 ## Selected projects
 
-- [CircleStrategy](https://github.com/annasehgal/circlestrategy) — Django REST, PostgreSQL, React, Docker, and Google Cloud.
-- [PageRank](https://github.com/annasehgal/pagerank-project) — C++ implementation, NetworkX validation, and GitHub Actions tests.
-- Operating Systems Performance Study — C threads, Python processes, IPC, and Docker benchmarks; private repository, collaborator access available.
-- Parallel FFT — exploring CUDA, OpenMP, and MPI tradeoffs.
+- [CircleStrategy](https://github.com/annasehgal/circlestrategy) <a class="repo-icon" href="https://github.com/annasehgal/circlestrategy" aria-label="CircleStrategy on GitHub"><img src="assets/github.svg" alt="GitHub" width="16" height="16"></a> - Django REST, PostgreSQL, React, Docker, and Google Cloud.
+- [PageRank](https://github.com/annasehgal/pagerank-project) <a class="repo-icon" href="https://github.com/annasehgal/pagerank-project" aria-label="PageRank on GitHub"><img src="assets/github.svg" alt="GitHub" width="16" height="16"></a> - C++ implementation, NetworkX validation, and GitHub Actions tests.
+- Operating Systems Performance Study - C threads, Python processes, IPC, and Docker benchmarks; private repository, collaborator access available.
+- Parallel FFT - exploring CUDA, OpenMP, and MPI tradeoffs.
 
 ## Education and honors
 

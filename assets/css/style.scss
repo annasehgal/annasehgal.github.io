@@ -4,3 +4,6 @@
 @import "{{ site.theme }}";
 
 .page-content img { border-radius: 8px; border: 1px solid #30363d; }
+
+.repo-icon { display: inline-block; vertical-align: middle; margin-left: 3px; }
+.repo-icon img { display: block; border: 0; }
