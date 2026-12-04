@@ -41,6 +41,8 @@
       -webkit-background-clip: text; background-clip: text; color: transparent;
       filter: drop-shadow(0 0 10px #b9a0ff25);
     }
+    .portrait { display: block; width: min(280px, 100%); height: auto; border: 1px solid var(--border); border-radius: 8px; margin: 12px 0 20px; }
+    .item:focus-visible, .url:focus-visible, input:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
     .specs { font-size: 13px; line-height: 1.75; }
     .spec-title { color: var(--blue); font-weight: bold; }
     .key,.prompt { color: var(--accent); }
@@ -67,7 +69,9 @@
       .screen { padding: 15px; }
       .logo { font-size: 14px; }
       .system { gap: 12px; }
-      .specs { font-size: 11px; }
+      .portrait { display: block; width: min(280px, 100%); height: auto; border: 1px solid var(--border); border-radius: 8px; margin: 12px 0 20px; }
+    .item:focus-visible, .url:focus-visible, input:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+    .specs { font-size: 11px; }
       .command-line { gap: 5px; }
       .bar-title { padding-right: 35px; }
       #output { max-height: 75svh; }
@@ -100,41 +104,50 @@
     const F = (text, url = null) => ({ type: 'file', text, url });
     const GH = 'https://github.com/annasehgal/';
     const fs = D({
-      'about.txt': F('Anna Sehgal | Computer Science, California State University, Chico\nUndergraduate researcher interested in efficient AI systems and scientific computing.\nI like investigating bottlenecks, understanding algorithms, and testing improvements.'),
+      "me.png": { ...F("Anna Sehgal | Portrait"), image: "assets/me.png" },
+      "education.txt": F("California State University, Chico | Aug 2023\u2013expected May 2027\nB.S. Computer Science\nMinors: Cybersecurity, Business Administration, Marketing\nSeufferlein Sales Program certificate (in progress)\n\nStanford Continuing Studies | November 2026\nTECH 68: Machine Learning for Business with Python\n\nSelected coursework: Operating Systems, Advanced Algorithms, Data\nStructures, Programming Languages, Embedded Systems Development,\nComputer Networks, Software Engineering, Numerical Methods and\nParallel Programming (in progress).\n\nPlanned: M.S. Computer Science enrollment in Fall 2027."),
+      "leadership.txt": F("President | ACM-W, CSU Chico | May 2025\u2013present\nOrganize industry speakers, coding workshops, alumni-led mock technical\ninterviews, officer meetings, and campus collaborations.\n\nTreasurer | ACM and The Rust Club | 2025\u20132026\nSupported budgets, expenses, and funding for technical events.\n\nStudent Representative, Voting Member | IRA and SLF committees\nCSU Chico | 2025\u20132026\n\nWCCDC Orange Team Volunteer Judge | March 2026\nSupported judging and communication with nine competing Blue Teams."),
+      "honors.txt": F("National Cyber League | Fall 2025: 7 / 4,214\nSpring 2026 team competition: top 100\n\nChico State Hackathon | 1st, Division 1 (2025); 2nd (2024)\nASA NorCal DataFest | Best Visualization (2024, 2025)\nGrowTECH Student Lightning Round | 3rd, NEXTGEN Adoptare (Oct 2026)\nDean\u2019s List | Fall 2023, Spring 2025, Fall 2025\n\nActivities: ICPC North America regionals (2023, 2024),\nCal Hacks 11.0 and 12.0, WCCDC Orange Team volunteering/judging (2026)."),
+      "skills.txt": F("Languages: Python, C++, C, TypeScript, JavaScript, SQL, OCaml\nML / numerical: scikit-learn, pandas, NumPy, Keras, XGBoost, CatBoost, Qiskit\nParallel computing: CUDA, OpenMP, MPI (coursework), threads, processes, IPC\nTools: Git, GitHub Actions, Linux, Docker, Google Cloud, PostgreSQL\nApplications: Django REST Framework, React, Streamlit, Shopify"),
+
+      'about.txt': F("Anna Sehgal (she/her) | Chico, California\nB.S. Computer Science, CSU Chico | Expected May 2027\nMinors: Cybersecurity, Business Administration, Marketing\n\nI work on scientific computing, machine learning, and software systems.\nAt Chico State Enterprises, I optimize pavement-temperature simulations\nand evaluate ML models with Dr. Kun Zhang. My research also explores\nquantum optimization, AI-assisted conservation, and LLM evaluation.\n\nI am a Break Through Tech AI Fellow working on a State Street industry\nproject, a technical intern with ChicoSTART NEXTGEN: Adoptare, and\npresident of ACM-W at CSU Chico.\n\nEmail: annasehgal05@gmail.com\nBrowse research/, projects/, education.txt, and experience.txt."),
       'interests.txt': F('Efficient AI inference | Parallel & numerical computing | ML systems\nHardware-aware optimization | Local/cloud execution | Robotics & autonomy'),
-      'experience.txt': F('Undergraduate Research Assistant | Chico State Enterprises\nBreak Through Tech AI Fellow | Cornell Tech\nPresident | ACM-W, CSU Chico\nFormer Instructional Student Assistant | CSCI 311'),
+      'experience.txt': F("Undergraduate Research Assistant | Chico State Enterprises\nAug 2026\u2013present | Dr. Kun Zhang\nOptimized Python pavement-temperature simulations; built benchmarks,\nvalidated numerical outputs, and evaluated weather-based ML models.\n\nAI Fellow, Fall AI Studio | State Street / Break Through Tech\nAug 2026\u2013present | Remote\nCrowdfunding prediction: data validation, preprocessing, feature\nengineering, U.S./international dataset comparisons, and a Streamlit app.\n\nBreak Through Tech AI Fellow | Cornell Tech\nMay 2026\u2013present | 2026\u20132027 program\nSelected from 4,500+ applicants; completed ML Foundations using Python,\npandas, scikit-learn, and Keras. Built and evaluated Census classifiers.\n\nTechnical Intern, NEXTGEN: Adoptare | ChicoSTART\nAug 2026\u2013present | Chico, CA\nImproved a nonprofit Shopify website across authentication, security,\nperformance, and usability. Team placed third at GrowTECH 2026.\n\nInstructional Student Assistant, CSCI 311 | CSU Chico\nSep 2025\u2013May 2026\nSupported 35+ students with algorithms, labs, pseudocode, debugging,\nand Linux/SSH development environments."),
       'start-here.txt': F('Welcome! Browse research/ and projects/ to explore my work.\nUse: ls, cd projects, tree, cat <file>, open <file>, or help.\nAll terminal commands are simulated in your browser.'),
       research: D({
-        'tempy.txt': F('TEMPY | Dr. Kun Zhang\nNumerical heat-transfer modeling, profiling, simulation optimization,\noutput validation, and ML-based pavement-temperature prediction.'),
+        'manuscripts.txt': F('Manuscripts in preparation (not yet published)\n\nApplying QAOA to the Max-Cut Problem: A Study in Quantum Optimization\nResearch with Dr. Jaime Raigoza; conference manuscript in preparation.\n\nHuman-in-loop response to anti-poaching of Elephants\nWorking title; position paper on AI-assisted ranger response prioritization.'),
+        'tempy.txt': F("Pavement-temperature simulation | Dr. Kun Zhang\nChico State Enterprises | Aug 2026\u2013present\n\nReduced runtimes from 16 to 6.5 minutes and 53 to 18 minutes in two\nPython scripts by profiling repeated work and loop-invariant calculations.\nCompared roughly 701,000 output cells against a numerical reference.\nBuilt reproducible benchmarks for continued optimization."),
         'parallel-fft.txt': F('Parallel FFT | Ongoing\nExploring CUDA, OpenMP, and MPI implementations and performance tradeoffs.', GH + 'final-parallel-project'),
-        'qaoa-maxcut.txt': F('QAOA for Max-Cut | Dr. Jaime Raigoza\nQuantum vs. classical approximation methods; effects of circuit depth,\nnoise, and optimization. Manuscript being finalized for conference submission.', GH + 'qaoa-implementation'),
-        'elephant-conservation.txt': F('Elephant conservation research | Dr. Sam Siewert\nPPO reinforcement learning simulation and resource-constrained ranger-response decisions.'),
-        'git-quality-ai.txt': F('AI for Git commit-quality assessment | Dr. Kevin Buffardi\nComparing model assessments, output consistency, and evaluation reliability.'),
-        'scientific-ml.txt': F('Scientific ML | Dr. Kun Zhang\nRandom Forest, XGBoost, CatBoost, lagged weather features, and\nexploratory work on physics-informed neural networks.')
+        'qaoa-maxcut.txt': F("QAOA for Max-Cut | Dr. Jaime Raigoza | 2025\u2013present\nImplemented Python/Qiskit circuits and compared with the\nGoemans\u2013Williamson approximation across depths, optimizers, and noise.\nConference manuscript in preparation; not yet published.", GH + 'qaoa-implementation'),
+        'elephant-conservation.txt': F("Elephant conservation | Dr. Sam Siewert | Jan 2026\u2013present\nInvestigating sensor placement, Monte Carlo simulation, and reinforcement\nlearning for poaching detection and ranger-response prioritization\nunder limited resources. Position paper manuscript in preparation."),
+        'git-quality-ai.txt': F("LLM-based Git commit-quality evaluation | Dr. Kevin Buffardi\nResearch volunteer | Jan 2026\u2013present\nComparing model assessments and investigating consistency and limitations."),
+        'scientific-ml.txt': F("Pavement-temperature prediction | Dr. Kun Zhang\nEvaluated Random Forest, XGBoost, and CatBoost on FHWA LTPP/InfoPave\nand weather data over 1-, 10-, 40-, and 44-year periods. Examined temporal\nand cross-state errors. Explored PINNs and DeepXDE; lagged weather\nfeatures improved one experiment\u2019s test MAE from 2.56\u00b0C to 1.47\u00b0C.")
       }),
       projects: D({
         'readme.txt': F('Explore projects by area:\n  ai201/             LLMs, agents, transformers, robustness\n  machine-learning/  Model development and evaluation\n  systems/           Parallel FFT, PageRank, algorithms\n  software/          Applications and tooling\n  security/          Security-related projects\n\nRun: cd ai201  (while inside projects/)'),
         ai201: D({
+          'city-guides-rag.txt': F('City Guides RAG | CodePath AI201 | 2026\nCity-guide retrieval with embeddings, chunking, relevance cutoffs,\nand source attribution.'),
           'rulesbot-rag.txt': F('RulesBot / The Unofficial Guide | CodePath AI201\nRetrieval-augmented QA, embeddings, chunking, and grounded answers.', GH + 'ai201-lab1-rulesbot-starter'),
           'fitfindr.txt': F('FitFindr | CodePath AI201\nAgent workflows with tools, retries, failure handling, and token/latency observations.', GH + 'ai201-project2-fitfindr-starter-v2026'),
           'takemeter.txt': F('TakeMeter | CodePath AI201\nFine-tuned DistilBERT and analyzed class-level errors, validation, and training choices.', GH + 'ai201-project3-takemeter-starter-v2026'),
-          'provenance-guard.txt': F('Provenance Guard | CodePath AI201\nGPT-2 perplexity and stylometry-based detection; adversarial testing,\nfalse positives, threshold tradeoffs, and review workflows.', GH + 'ai201-project4-provenance-guard-starter-v2026')
+          'provenance-guard.txt': F("Provenance Guard | CodePath AI201 | 2026\nTested GPT-2 and stylometric signals in 56 adversarial cases; analyzed\nfalse positives, evasion, and threshold tradeoffs.", GH + 'ai201-project4-provenance-guard-starter-v2026')
         }),
         'machine-learning': D({
           'census-classification.txt': F('Census Income Classification\nLogistic regression vs. TensorFlow/Keras neural network; overfitting,\naccuracy, F1, and model complexity.', GH + 'census-income-classification'),
-          'state-street.txt': F('Break Through Tech AI | State Street challenge\nTeam ML project: preprocessing, feature engineering, validation,\nand recommendation/prediction workflows.', GH + 'statestreet_project_notes'),
+          'state-street.txt': F("State Street / Break Through Tech AI Studio | Aug 2026\u2013present\nCrowdfunding prediction using Kickstarter data: schema, encoding,\nSHA-256 integrity checks, missing data, outliers, and feature preparation.\nCompared U.S., international, and combined datasets; built a Streamlit\napp for interactive model evaluation.", GH + 'statestreet_project_notes'),
           'ml-lifecycle.txt': F('ML Life Cycle, Evaluation & Deployment\nCoursework and experimentation with machine-learning workflows.', GH + 'ml-life-cycle-evaluation-deployment'),
-          'scientific-ml.txt': F('Pavement Temperature Prediction\nRegression experiments and time-aware feature engineering\nwithin TEMPY scientific research.')
+          'scientific-ml.txt': F("Pavement-temperature prediction | Dr. Kun Zhang\nEvaluated Random Forest, XGBoost, and CatBoost on FHWA LTPP/InfoPave\nand weather data over 1-, 10-, 40-, and 44-year periods. Examined temporal\nand cross-state errors. Explored PINNs and DeepXDE; lagged weather\nfeatures improved one experiment\u2019s test MAE from 2.56\u00b0C to 1.47\u00b0C.")
         }),
         systems: D({
+          'os-performance.txt': F('Operating Systems Performance Study | 2025\nBenchmarked C threads versus Python processes for matrix multiplication,\nMonte Carlo simulation, and DNS workloads. Implemented shared memory,\npipes, and producer-consumer synchronization; evaluated Docker overhead\non GCP. Private repository; collaborator access available.'),
           'parallel-fft.txt': F('Parallel FFT | Numerical Methods & Parallel Programming\nCUDA, OpenMP, MPI; work in progress.', GH + 'final-parallel-project'),
-          'pagerank.txt': F('PageRank | C++\nIterative graph ranking, convergence, CSV input/output,\nTop-K results, and NetworkX validation.', GH + 'pagerank-project'),
-          'qaoa-maxcut.txt': F('QAOA | Max-Cut\nQiskit circuits and classical approximation comparison.', GH + 'qaoa-implementation'),
+          'pagerank.txt': F("PageRank | C++ | 2025\nCSV I/O, convergence logging, and Top-K graph rankings.\nValidated against NetworkX across 19 runnable cases; automated builds\nand reference checks with GitHub Actions.", GH + 'pagerank-project'),
+          'qaoa-maxcut.txt': F("QAOA for Max-Cut | Dr. Jaime Raigoza | 2025\u2013present\nImplemented Python/Qiskit circuits and compared with the\nGoemans\u2013Williamson approximation across depths, optimizers, and noise.\nConference manuscript in preparation; not yet published.", GH + 'qaoa-implementation'),
           'algorithm-practice.txt': F('Algorithm practice | C++\nData structures and algorithm implementations.', GH + 'algorithm-practice'),
           'ev-route-planner.txt': F('Electric Vehicle Route Planner\nBattery-constrained graph routing and modified Dijkstra pathfinding.')
         }),
         software: D({
-          'circlestrategy.txt': F('CircleStrategy\nDjango, PostgreSQL, React, and cloud deployment for a\ncommunity learning and mentorship platform.', GH + 'circlestrategy'),
+          'circlestrategy.txt': F("CircleStrategy | 2025\u20132026\nCommunity learning platform using React/TypeScript, Django REST,\nPostgreSQL, authentication, and Docker. Deployed on Google Cloud with\nCloud SQL, Nginx/Gunicorn, SSL/DNS, and load balancing.", GH + 'circlestrategy'),
           'discord-reminder-bot.txt': F('Discord Reminder Bot\nPython scheduling, management, and reminder delivery.', GH + 'discord-reminder-bot'),
           'sync.txt': F('Sync | In progress\nSpeech-to-text and subtitle translation experiments with local fallback.'),
           'mind-quest.txt': F('Mind Quest\nSvelte frontend and authentication for a student wellness application.'),
@@ -147,6 +160,7 @@
         })
       }),
       links: D({
+        'email.url': F('Email | annasehgal05@gmail.com', 'mailto:annasehgal05@gmail.com'),
         'github.url': F('GitHub | https://github.com/annasehgal', 'https://github.com/annasehgal'),
         'linkedin.url': F('LinkedIn | https://www.linkedin.com/in/annasehgal', 'https://www.linkedin.com/in/annasehgal'),
         'portfolio.url': F('Portfolio | https://annasehgal.github.io', 'https://annasehgal.github.io')
@@ -251,6 +265,13 @@
       let text = node.text;
       if (count !== null) text = (fromEnd ? rows.slice(-count) : rows.slice(0, count)).join('\n');
       line(text);
+      if (node.image && count === null) {
+        const portrait = document.createElement('img');
+        portrait.src = node.image; portrait.alt = 'Anna Sehgal';
+        portrait.className = 'portrait';
+        portrait.addEventListener('load', scrollOutput);
+        output.append(portrait); scrollOutput();
+      }
       if (node.url && count === null) {
         showUrl(node.url);
         line('Use: open ' + target, 'instruction');
@@ -398,9 +419,10 @@
         }
         case 'file': case 'stat':
           if (!args.length || !found) line(`${cmd}: ${target}: Not found`, 'result error');
-          else line(`${target}: ${found.node.type === 'dir' ? 'directory' : found.node.url ? 'text document with a web link' : 'UTF-8 text document'}`);
+          else line(`${target}: ${found.node.type === 'dir' ? 'directory' : found.node.image ? 'PNG image' : found.node.url ? 'text document with a web link' : 'UTF-8 text document'}`);
           break;
         case 'open':
+          if (found?.node.image) { printFile(found.node, target); break; }
           if (!args.length || !found || found.node.type !== 'file' || !found.node.url)
             line(`open: ${target}: No URL associated with file`, 'result error');
           else { window.open(found.node.url, '_blank', 'noopener,noreferrer'); line('Opening ' + found.node.url); }
@@ -453,7 +475,8 @@
 
     line('Last login: ' + localTimestamp(new Date()) + ' on ttys001', 'login');
     systemInfo();
-    line('Type help to explore or ls to browse. This is a read-only virtual filesystem.', 'instruction');
+    filenames(fs, []);
+    line('Type help to explore or click me.png to view my photo. This is a read-only virtual filesystem.', 'instruction');
     updatePrompt();
   </script>
 </body>
