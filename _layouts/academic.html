@@ -3,33 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8fa">
+  <meta name="theme-color" content="#ffffff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Anna Sehgal's research, manuscripts, education, and academic work.">
   <title>{{ page.title }} | Anna Sehgal</title>
-  <style>
-    :root { color-scheme:light; --ink:#202d3b; --muted:#536475; --line:#d9e1e8; --link:#175485; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:#f7f8fa; color:var(--ink); font:17px/1.7 Georgia,'Times New Roman',serif; }
-    .portfolio-nav { display:flex; align-items:center; gap:8px; max-width:900px; margin:auto; padding:15px 20px; border-bottom:1px solid var(--line); font:14px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
-    .portfolio-nav a { display:inline-flex; align-items:center; gap:7px; padding:8px 12px; color:var(--muted); text-decoration:none; border-radius:5px; }
-    .portfolio-nav a[aria-current="page"] { color:#143c60; background:#e8eef4; font-weight:600; }
-    .portfolio-nav img { width:16px; height:16px; }
-    main { max-width:840px; margin:0 auto; padding:34px 20px 70px; }
-    h1,h2,h3 { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; line-height:1.3; }
-    h1 { font-size:clamp(32px,5vw,46px); margin:10px 0; }
-    h2 { font-size:24px; margin:42px 0 16px; padding-bottom:7px; border-bottom:1px solid var(--line); }
-    h3 { font-size:18px; margin:26px 0 5px; }
-    p,li { max-width:75ch; }
-    a { color:var(--link); text-underline-offset:3px; }
-    a:focus-visible { outline:2px solid var(--link); outline-offset:3px; }
-    li { margin:8px 0; }
-    main img { max-width:100%; border-radius:8px; }
-    @media(max-width:480px) { .portfolio-nav { justify-content:center; } .portfolio-nav a { padding:8px; } }
-  </style>
+  <link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}">
 </head>
 <body>
-  {% include portfolio-nav.html %}
-  <main>{{ content }}</main>
+  <header class="site-header">
+    <div class="academic-header">
+      {% include portfolio-nav.html %}
+      <nav class="section-nav" aria-label="On this page">
+        <a href="#manuscripts">Manuscripts</a>
+        <a href="#research">Research</a>
+        <a href="#education">Education</a>
+        <a href="#honors">Honors</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="academic-page">
+    <div class="profile">
+      <img class="profile-photo" src="{{ '/assets/me.png' | relative_url }}" alt="Anna Sehgal" width="400" height="400">
+      <div>
+        <h1>Anna Sehgal</h1>
+        <p class="profile-role">Computer Science undergraduate</p>
+        <p class="profile-institution">California State University, Chico</p>
+        <nav class="profile-links" aria-label="Contact and profiles">
+          <a href="mailto:annasehgal05@gmail.com">Email</a>
+          <a href="https://github.com/annasehgal">GitHub</a>
+          <a href="https://www.linkedin.com/in/annasehgal">LinkedIn</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="academic-content">
+      {{ content }}
+    </div>
+  </main>
 </body>
 </html>
