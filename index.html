@@ -21,6 +21,11 @@
       place-items: center; background: radial-gradient(ellipse at top, #1a293b, var(--bg) 70%);
       color: var(--text); font: 14px/1.6 "SFMono-Regular", Menlo, Consolas, monospace;
     }
+    .site-nav { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; justify-content: center; gap: 8px; padding: 12px; background: #0b1017eF; border-bottom: 1px solid var(--border); }
+    .site-nav a { color: var(--muted); text-decoration: none; padding: 5px 12px; border: 1px solid transparent; border-radius: 5px; }
+    .site-nav a[aria-current="page"] { color: var(--accent); border-color: var(--border); background: var(--panel); }
+    .site-nav a:focus-visible { outline: 2px solid var(--blue); }
+    body { padding-top: 72px; }
     .terminal { width: min(100%, 940px); overflow: hidden; border: 1px solid var(--border);
       border-radius: 14px; background: var(--panel); box-shadow: 0 28px 75px #0009; }
     .bar { padding: 12px 15px; display: flex; gap: 8px; align-items: center;
@@ -81,7 +86,8 @@
   </style>
 </head>
 <body>
-  <main class="terminal" aria-label="Anna Sehgal interactive terminal portfolio">
+  <nav class="site-nav" aria-label="Portfolio views"><a href="#terminal" data-view="terminal">Terminal</a><a href="developer.html">Developer</a></nav>
+  <main id="terminal" class="terminal" aria-label="Anna Sehgal interactive terminal portfolio">
     <div class="bar" aria-hidden="true">
       <span class="dot red-dot"></span><span class="dot yellow-dot"></span>
       <span class="dot green-dot"></span><span class="bar-title">annasehgal@portfolio — zsh</span>
@@ -97,8 +103,44 @@
         <kbd>tree</kbd>, <kbd>cat about.txt</kbd> · Click folders · ↑↓ history · Tab completion</div>
     </div>
   </main>
+  <main id="developer" class="developer-view" hidden>
+    <header class="dev-hero"><img src="assets/me.png" alt="Anna Sehgal" class="dev-photo"><div><p class="dev-kicker">Computer Science · CSU Chico</p><h1>Anna Sehgal</h1><p class="dev-lede">I build and study software systems, machine learning, and scientific computing.</p><p><a href="mailto:annasehgal05@gmail.com">Email</a><a href="https://www.linkedin.com/in/annasehgal">LinkedIn</a><a href="https://github.com/annasehgal">GitHub</a></p></div></header>
+    <section><h2>About</h2><p>I’m a computer science student at California State University, Chico, pursuing minors in cybersecurity, business administration, and marketing. My work spans pavement simulation and scientific machine learning, AI projects, and full-stack software. I’m a Break Through Tech AI Fellow working with State Street, a research assistant at Chico State Enterprises, and a technical intern with ChicoSTART NEXTGEN: Adoptare.</p></section>
+    <section><h2>Research</h2><article><h3>Pavement simulation and scientific ML</h3><p>At Chico State Enterprises, I profile Python pavement-temperature workflows, optimize simulation routines, validate output, and evaluate Random Forest, XGBoost, and CatBoost models on FHWA and weather data. Lagged weather features improved one experiment’s test MAE from 2.56°C to 1.47°C.</p></article><article><h3>QAOA for Max-Cut</h3><p>Implemented QAOA circuits in Python/Qiskit and compared them with the Goemans–Williamson approximation across circuit depths, optimizers, and noise. Conference manuscript in preparation.</p></article></section>
+    <section><h2>Experience</h2><article><h3>Research Assistant · Chico State Enterprises</h3><p>Reduced two simulation workflows from 16 to 6.5 minutes and 53 to 18 minutes; checked roughly 701,000 output cells against a reference.</p></article><article><h3>AI Fellow · State Street / Break Through Tech</h3><p>Built crowdfunding data checks and worked on preprocessing, feature engineering, model comparisons, and interactive evaluation.</p></article><article><h3>Technical Intern · ChicoSTART NEXTGEN: Adoptare</h3><p>Improving a nonprofit Shopify site across security, performance, authentication, and usability.</p></article><article><h3>Instructional Student Assistant · CSU Chico</h3><p>Supported 35+ students with programming labs, algorithms, debugging, and Linux/SSH environments.</p></article></section>
+    <section><h2>Selected projects</h2><ul><li><a href="https://github.com/annasehgal/circlestrategy">CircleStrategy</a> — Django REST, PostgreSQL, React, Docker, and Google Cloud.</li><li><a href="https://github.com/annasehgal/pagerank-project">PageRank</a> — C++ implementation, NetworkX validation, and GitHub Actions tests.</li><li>Operating Systems Performance Study — C threads, Python processes, IPC, and Docker benchmarks; private repository, collaborator access available.</li><li>Parallel FFT — exploring CUDA, OpenMP, and MPI tradeoffs.</li></ul></section>
+    <section><h2>Education & honors</h2><p><strong>California State University, Chico</strong> · B.S. Computer Science, expected May 2027. Minors in Cybersecurity, Business Administration, and Marketing. Planned M.S. enrollment Fall 2027.</p><p>National Cyber League: 7th nationally (Fall 2025); top 100 team (Spring 2026). Chico State Hackathon: 1st (2025), 2nd (2024). ASA NorCal DataFest: Best Visualization (2024, 2025). GrowTECH 2026: third place with Adoptare.</p></section>
+    <section><h2>Skills</h2><p>Python, C, C++, TypeScript, JavaScript, SQL, OCaml · scikit-learn, pandas, NumPy, Keras, XGBoost, CatBoost, Qiskit · Linux, Git, Docker, Google Cloud, PostgreSQL, React, Django REST.</p></section>
+    <footer>© 2026 Anna Sehgal</footer>
+  </main>
+  <style>
+    .developer-view { width:min(100%,900px); margin:0 auto; padding:clamp(22px,5vw,58px); background:#111923; border:1px solid #2c3a4a; border-radius:12px; box-shadow:0 28px 75px #0009; }
+    .developer-view[hidden], .terminal[hidden] { display:none; }
+    .dev-hero { display:flex; align-items:center; gap:28px; padding-bottom:30px; border-bottom:1px solid #2c3a4a; }
+    .dev-photo { width:150px; height:150px; object-fit:cover; border-radius:50%; border:2px solid #8beaac; }
+    .dev-kicker { color:#8beaac; margin:0; } .developer-view h1 { font-size:clamp(32px,6vw,52px); margin:6px 0; line-height:1.1; }
+    .dev-lede { color:#b9c7d5; font-size:17px; max-width:550px; }
+    .developer-view a { color:#86caff; margin-right:16px; }
+    .developer-view section { padding:20px 0; border-bottom:1px solid #2c3a4a; }
+    .developer-view h2 { color:#8beaac; font-size:20px; margin:0 0 12px; }
+    .developer-view h3 { font-size:15px; margin:16px 0 4px; color:#e0e8f3; }
+    .developer-view p,.developer-view li { color:#b9c7d5; max-width:75ch; }
+    .developer-view footer { color:#98a9bb; padding-top:24px; }
+    @media(max-width:600px) { .dev-hero { align-items:flex-start; flex-direction:column; gap:14px; } .dev-photo { width:112px; height:112px; } }
+  </style>
   <script>
     'use strict';
+    const views = [...document.querySelectorAll('[data-view]')];
+    function showView(view) {
+      const developer = view === 'developer';
+      document.querySelector('.terminal').hidden = developer;
+      document.querySelector('.developer-view').hidden = !developer;
+      views.forEach(link => link.setAttribute('aria-current', link.dataset.view === view ? 'page' : 'false'));
+      document.body.style.display = developer ? 'block' : 'grid';
+    }
+    views.forEach(link => link.addEventListener('click', () => showView(link.dataset.view)));
+    window.addEventListener('hashchange', () => showView(location.hash === '#developer' ? 'developer' : 'terminal'));
+    showView(location.hash === '#developer' ? 'developer' : 'terminal');
     // Read-only virtual filesystem. No command can access a visitor's real machine.
     const D = entries => ({ type: 'dir', entries });
     const F = (text, url = null) => ({ type: 'file', text, url });
