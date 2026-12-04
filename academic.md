@@ -1,9 +1,8 @@
 ---
-layout: default
+layout: academic
 title: Academic
+view: academic
 ---
-
-[← Terminal home](/) · [Developer profile](developer.html)
 
 # Anna Sehgal
 

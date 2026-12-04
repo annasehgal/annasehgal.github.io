@@ -1,9 +1,8 @@
 ---
-layout: default
+layout: developer
 title: Developer
+view: developer
 ---
-
-[← Terminal home](/)
 
 ![Anna Sehgal](assets/me.png){: width="160" }
 

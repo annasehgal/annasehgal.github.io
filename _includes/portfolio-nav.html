@@ -1,0 +1,5 @@
+<nav class="portfolio-nav" aria-label="Portfolio views">
+  <a href="/"{% if page.view == 'terminal' %} aria-current="page"{% endif %}>Terminal</a>
+  <a href="/developer.html"{% if page.view == 'developer' %} aria-current="page"{% endif %}>Developer</a>
+  <a href="/academic.html"{% if page.view == 'academic' %} aria-current="page"{% endif %}><img src="/assets/academic.svg" alt="" aria-hidden="true">Academic</a>
+</nav>
