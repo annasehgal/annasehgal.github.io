@@ -8,11 +8,6 @@ The ASCII A stays in the header. Use `ls`, then click `me.png` (or run `cat me.p
 
 View the virtual filesystem in `index.html` to view portfolio content. No CV download is included in this page for now since I prefer to keep it private.
 
-<<<<<<< Updated upstream
 # Details
-https://annasehgal.github.io/ now redirects to domain https://annasehgal.com/ with DNS provider
-=======
-## To-do
 
-- [ ] Connect `annasehgal.com` to the existing GitHub Pages site. Once HTTPS is active, verify that `https://annasehgal.github.io` redirects to `https://annasehgal.com` so the link already submitted still works.
->>>>>>> Stashed changes
+- [X ] Connected `annasehgal.com` to the existing GitHub Pages site. Once HTTPS is active, verify that `https://annasehgal.github.io` redirects to `https://annasehgal.com` so the link already submitted still works.
