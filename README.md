@@ -39,3 +39,4 @@ The original site code is licensed under the [MIT License](LICENSE). The license
 - [ ] Add short write-ups for selected projects.
 - [ ] Add a Recent Updates section for project releases and research milestones.
 - [ ] Add a blog for occasional technical notes.
+- [ ] Fix ASCII but its fine for now
