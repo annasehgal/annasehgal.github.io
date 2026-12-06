@@ -1,4 +1,4 @@
 Contact: mailto:annasehgal05@gmail.com
 Expires: 2027-12-04T00:00:00Z
 Preferred-Languages: en
-Canonical: https://annasehgal.github.io/.well-known/security.txt
+Canonical: https://annasehgal.com/.well-known/security.txt

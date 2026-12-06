@@ -1,0 +1,76 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b1017; --panel: #111923; --bar: #192330;
+  --border: #2c3a4a; --text: #e0e8f3; --muted: #98a9bb;
+  --accent: #8beaac; --blue: #86caff; --yellow: #f5cb8e;
+  --error: #ffa3ac;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100svh; padding: 24px 12px; display: grid;
+  place-items: center; background: radial-gradient(ellipse at top, #1a293b, var(--bg) 70%);
+  color: var(--text); font: 14px/1.6 "SFMono-Regular", Menlo, Consolas, monospace;
+}
+.site-nav { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; justify-content: center; align-items:center; gap: 8px; width:100%; padding: 12px; background: #0b1017ef; border-bottom: 1px solid var(--border); }
+.site-nav a { display:inline-flex; align-items:center; gap:7px; color: var(--muted); text-decoration: none; padding: 8px 12px; border: 1px solid transparent; border-radius: 5px; }
+.site-nav .academic-nav img { width: 16px; height: 16px; }
+.site-nav a[aria-current="page"] { color: var(--accent); border-color: var(--border); background: var(--panel); }
+.site-nav a:focus-visible { outline: 2px solid var(--blue); }
+body { padding-top: 72px; }
+.terminal { width: min(100%, 940px); overflow: hidden; border: 1px solid var(--border);
+  border-radius: 14px; background: var(--panel); box-shadow: 0 28px 75px #0009; }
+.bar { padding: 12px 15px; display: flex; gap: 8px; align-items: center;
+  border-bottom: 1px solid var(--border); background: var(--bar); }
+.dot { width: 11px; height: 11px; border-radius: 50%; }
+.red-dot { background: #ff5f57; } .yellow-dot { background: #febc2e; }
+.green-dot { background: #28c840; }
+.bar-title { flex: 1; padding-right: 57px; color: var(--muted);
+  text-align: center; font-size: 12px; }
+.screen { padding: 24px; }
+#output { min-height: 380px; max-height: 65svh; overflow-y: auto;
+  scrollbar-color: var(--border) transparent; overflow-wrap: anywhere; }
+.login { color: var(--muted); margin-bottom: 20px; }
+.system { display: flex; align-items: center; flex-wrap: wrap; gap: 26px; margin: 0 0 22px; }
+.logo {
+  white-space: pre; flex: none; margin: 0; font: bold 20px/1.14 monospace;
+  background: linear-gradient(155deg, #7bd9ff 10%, #a79cff 40%, #ff91c8 70%, #ffca84 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 10px #b9a0ff25);
+}
+.portrait { display: block; width: min(280px, 100%); height: auto; border: 1px solid var(--border); border-radius: 8px; margin: 12px 0 20px; }
+.item:focus-visible, .url:focus-visible, input:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.specs { font-size: 13px; line-height: 1.75; }
+.spec-title { color: var(--blue); font-weight: bold; }
+.key,.prompt { color: var(--accent); }
+.muted { color: var(--muted); } .error { color: var(--error); }
+.entry { margin: 14px 0 3px; }
+.result { margin: 3px 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.listing { display: flex; flex-wrap: wrap; gap: 5px 20px; margin: 6px 0 12px; }
+.item { border: 0; background: none; padding: 0; text-align: left; font: inherit;
+  color: var(--text); cursor: pointer; }
+.item.directory { color: var(--blue); }
+.item.link { color: var(--yellow); }
+.item:hover, .url:hover { text-decoration: underline; }
+.url { color: var(--blue); overflow-wrap: anywhere; }
+.instruction { color: var(--muted); font-size: 12px; margin: 0 0 10px; }
+.command-line { display: flex; align-items: baseline; gap: 8px; }
+.command-line label { flex: none; white-space: nowrap; }
+.command-line input { min-width: 0; flex: 1; border: 0; outline: 0; padding: 0;
+  background: transparent; color: var(--text); font: inherit; caret-color: var(--accent); }
+.hint { border-top: 1px solid var(--border); padding-top: 13px; margin-top: 18px;
+  color: var(--muted); font-size: 12px; }
+kbd { border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; }
+@media(max-width: 700px) {
+  body { padding: 9px; font-size: 12px; }
+  .screen { padding: 15px; }
+  .logo { font-size: 14px; }
+  .system { gap: 12px; }
+  .portrait { display: block; width: min(280px, 100%); height: auto; border: 1px solid var(--border); border-radius: 8px; margin: 12px 0 20px; }
+.item:focus-visible, .url:focus-visible, input:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.specs { font-size: 11px; }
+  .command-line { gap: 5px; }
+  .bar-title { padding-right: 35px; }
+  #output { max-height: 75svh; }
+}
+@media(max-width: 380px) { .logo { font-size: 12px; } }
+@media(prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }

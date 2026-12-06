@@ -6,7 +6,7 @@ Run `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://localhost:80
 
 The ASCII A stays in the header. Use `ls`, then click `me.png` (or run `cat me.png` / `open me.png`) to view the portrait. The image is served from `assets/me.png` and must be included in the published site.
 
-View the virtual filesystem in `index.html` to view portfolio content. No CV download is included in this page for now since I prefer to keep it private.
+The virtual filesystem and its portfolio content live in `assets/js/terminal.js`. I keep my CV private.
 
 ## Domain and hosting
 
@@ -14,3 +14,13 @@ View the virtual filesystem in `index.html` to view portfolio content. No CV dow
 - GitHub Pages publishes from `main`. The `CNAME` file sets the custom domain, and GitHub Pages enforces HTTPS.
 - Cloudflare manages DNS, proxies web traffic, and caches static assets. DNSSEC is enabled, and the domain is verified in GitHub Pages.
 - `robots.txt` points crawlers to `sitemap.xml`, which lists the homepage, academic page, and developer page under `https://annasehgal.com`.
+
+### Content Security Policy trial
+
+In Cloudflare, create a [Response Header Transform Rule](https://developers.cloudflare.com/rules/transform/response-header-modification/create-dashboard/) for `http.host eq "annasehgal.com"`. Use **Set static** with the header name `Content-Security-Policy-Report-Only` and this value:
+
+```text
+default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+```
+
+Deploy the site changes before testing the rule. Confirm the header is present on the live homepage, then check the browser console while trying `help`, `ls`, and `cat me.png` and visiting the Developer, Academic, and 404 pages. Use the browser console for this trial. The rule has no reporting endpoint.
