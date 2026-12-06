@@ -48,6 +48,11 @@ html { scrollbar-gutter: stable both-edges; }
   mask: url('/assets/academic.svg') center / contain no-repeat;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 480px), (pointer: coarse) and (max-height: 500px) {
+  .portfolio-nav { gap: 4px; padding-block: 6px; }
   .portfolio-nav a { padding-inline: 8px; }
+}
+
+@media (pointer: coarse) {
+  .portfolio-nav a { box-sizing: border-box; min-height: 44px; }
 }

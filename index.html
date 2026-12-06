@@ -9,8 +9,8 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Anna Sehgal | Terminal Portfolio</title>
   <link rel="icon" type="image/svg+xml" href="/assets/terminal-favicon.svg">
-  <link rel="stylesheet" href="/assets/css/terminal.css?v=nav-2">
-  <link rel="stylesheet" href="/assets/css/portfolio-nav.css?v=nav-2">
+  <link rel="stylesheet" href="/assets/css/terminal.css?v=portrait-1">
+  <link rel="stylesheet" href="/assets/css/portfolio-nav.css?v=mobile-1">
 </head>
 <body>
   <nav class="portfolio-nav" aria-label="Portfolio views">
@@ -28,12 +28,13 @@
       <form id="shell" class="command-line" autocomplete="off">
         <label id="prompt" for="command" class="prompt">annasehgal@portfolio:~ %</label>
         <input id="command" aria-label="Terminal command" autocomplete="off"
-          autocapitalize="off" autocorrect="off" spellcheck="false">
+          autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+        <button type="submit" class="run-command">Run</button>
       </form>
       <div class="hint">Try <kbd>help</kbd>, <kbd>ls</kbd>, <kbd>cd projects</kbd>,
-        <kbd>tree</kbd>, <kbd>cat about.txt</kbd> · Click folders · ↑↓ history · Tab completion</div>
+        <kbd>tree</kbd>, <kbd>cat about.txt</kbd> · Select folders<span class="keyboard-hint"> · ↑↓ history · Tab completion</span></div>
     </div>
   </main>
-  <script src="/assets/js/terminal.js"></script>
+  <script src="/assets/js/terminal.js?v=portrait-1"></script>
 </body>
 </html>

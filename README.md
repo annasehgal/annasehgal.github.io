@@ -4,7 +4,9 @@ Personal portfolio with an interactive terminal homepage and separate Academic a
 
 To preview the terminal homepage locally, run `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://localhost:8000.
 
-The ASCII A stays in the header. Use `ls`, then click `me.png` (or run `cat me.png` / `open me.png`) to view the portrait. The image is served from `assets/me.png` and must be included in the published site.
+The terminal header’s ASCII A uses five colors from the [Okabe–Ito palette](https://jfly.uni-koeln.de/color/).
+
+Use `ls`, then select `me.png` for the original portrait or `me-ascii.txt` for the ASCII version generated from it. You can also run `cat me.png` or `cat me-ascii.txt`. The original photo is served from `assets/me.png`.
 
 The virtual filesystem and its portfolio content live in `assets/js/terminal.js`. I keep my CV private.
 

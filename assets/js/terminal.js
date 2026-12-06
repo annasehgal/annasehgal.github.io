@@ -5,6 +5,36 @@
     const GH = 'https://github.com/annasehgal/';
     const fs = D({
       "me.png": { ...F("Anna Sehgal | Portrait"), image: "assets/me.png" },
+      'me-ascii.txt': {
+        ...F(`                   =-;-------=
+                 =------==---;-=
+                -;;;-+##%##*=-;-+
+               -;;;;+%%%%%%%#=--;+
+              +;;;;-*%%%%%%##+-;;-
+              -;;;;-=+*###**++-;;;*
+             +;;;;;-==+#%#+===-;;;=
+             -;;;-=++**%@#*+==--;;-
+            #;;;;=#@@%#%@#%%%#+-;;;#
+            #;:;;=#%#**%%#*%%#+;;:;*
+            #;:::=*++***++***+-:;:;+
+            #;:::-***++++==++-::;:;+
+            #;::::-***+++++=-::;;:;=@
+           %-;::::,;=****=-:,:::;:;=@
+          %-:;::::,,:;--;;:,,:::::;-#
+          =:::::,,,,:;;--:,,,,,::::;=#
+          -::::::,,,,:--;:,,,,,,,,::;=%
+      %%@#;:::,,,,,.,,;-;:,,,,,,,,:::;+%
+   @%@@#%*;::::,,,,,,,;=+-,,,,,,,,:::;-*@
+  @@@@%##+;::::,,.,,,,=*+-,.....,,::::;=%@@
+  @@%#+-;;::,::,,,..,:=+-:,...,,,:::::;=#%@@
+ @@#*-;;;:::,,:,,,,,.:-=;.....,,:,,,::;+%%%@@
+ @%*-;;;::::,,,,.,,,,:--,..,..,,,,,,::;*%%%@@@
+ @#=-;:::::,,,,,.,,,,,;,...,...,.,,:::;*%%%%%@
+@%#+;::::::,,,,....,,....,.......,,::::=#%%%%@@
+@##*=;:,,:,,,,.....,..,,,,,,..,,,::,:::;*#%%%@@
+@###+;::::::,,,,,,,,,,,:;:,,,,,,,,,,::;;+#%%%@@`),
+        asciiArt: true
+      },
       "education.txt": F("California State University, Chico | Aug 2023\u2013expected May 2027\nB.S. Computer Science\nMinors: Cybersecurity, Business Administration, Marketing\nSeufferlein Sales Program certificate (in progress)\n\nStanford Continuing Studies | November 2026\nTECH 68: Machine Learning for Business with Python\n\nSelected coursework: Operating Systems, Advanced Algorithms, Data\nStructures, Programming Languages, Embedded Systems Development,\nComputer Networks, Software Engineering, Numerical Methods and\nParallel Programming (in progress).\n\nPlanned: M.S. Computer Science enrollment in Fall 2027."),
       "leadership.txt": F("President | ACM-W, CSU Chico | May 2025\u2013present\nOrganize industry speakers, coding workshops, alumni-led mock technical\ninterviews, officer meetings, and campus collaborations.\n\nTreasurer | ACM and The Rust Club | 2025\u20132026\nSupported budgets, expenses, and funding for technical events.\n\nStudent Representative, Voting Member | IRA and SLF committees\nCSU Chico | 2025\u20132026\n\nWCCDC Orange Team Volunteer Judge | March 2026\nSupported judging and communication with nine competing Blue Teams."),
       "honors.txt": F("National Cyber League | Fall 2025: 7 / 4,214\nSpring 2026 team competition: top 100\n\nChico State Hackathon | 1st, Division 1 (2025); 2nd (2024)\nASA NorCal DataFest | Best Visualization (2024, 2025)\nGrowTECH Student Lightning Round | 3rd, NEXTGEN Adoptare (Oct 2026)\nDean\u2019s List | Fall 2023, Spring 2025, Fall 2025\n\nActivities: ICPC North America regionals (2023, 2024),\nCal Hacks 11.0 and 12.0, WCCDC Orange Team volunteering/judging (2026)."),
@@ -134,10 +164,10 @@
         const b = document.createElement('button'); b.type = 'button';
         b.className = 'item ' + (child.type === 'dir' ? 'directory' : child.url ? 'link' : '');
         b.textContent = name + (child.type === 'dir' && name !== '.' && name !== '..' ? '/' : '');
-        b.addEventListener('click', () => {
+        b.addEventListener('click', event => {
           const clicked = name === '.' ? '.' : name === '..' ? '..' : '~/' + [...path, name].join('/');
           execute((child.type === 'dir' ? 'cd ' : 'cat ') + clicked);
-          input.focus();
+          if (event.pointerType !== 'touch') input.focus();
         });
         row.append(b);
       }
@@ -164,7 +194,11 @@
       const rows = node.text.split('\n');
       let text = node.text;
       if (count !== null) text = (fromEnd ? rows.slice(-count) : rows.slice(0, count)).join('\n');
-      line(text);
+      const result = line(text, node.asciiArt ? 'result ascii-portrait' : 'result');
+      if (node.asciiArt && count === null) {
+        result.setAttribute('role', 'img');
+        result.setAttribute('aria-label', 'ASCII portrait of Anna Sehgal');
+      }
       if (node.image && count === null) {
         const portrait = document.createElement('img');
         portrait.src = node.image; portrait.alt = 'Anna Sehgal';
@@ -239,7 +273,7 @@
             'Terminal:    help, man <command>, whoami, id, date, hostname, uname, which\n' +
             '             echo <text>, history, clear, neofetch, fastfetch, exit\n' +
             'Shortcuts:   projects, research\n\n' +
-            'Click blue folders; click a filename to read it. Use Tab to autocomplete.\n' +
+            'Select blue folders to navigate or select a filename to read it. Use Tab to autocomplete.\n' +
             'This is a safe, read-only virtual terminal, not a real shell.');
           break;
         case 'man':
@@ -322,7 +356,7 @@
           else line(`${target}: ${found.node.type === 'dir' ? 'directory' : found.node.image ? 'PNG image' : found.node.url ? 'text document with a web link' : 'UTF-8 text document'}`);
           break;
         case 'open':
-          if (found?.node.image) { printFile(found.node, target); break; }
+          if (found?.node.image || found?.node.asciiArt) { printFile(found.node, target); break; }
           if (!args.length || !found || found.node.type !== 'file' || !found.node.url)
             line(`open: ${target}: No URL associated with file`, 'result error');
           else { window.open(found.node.url, '_blank', 'noopener,noreferrer'); line('Opening ' + found.node.url); }
@@ -376,5 +410,6 @@
     line('Last login: ' + localTimestamp(new Date()) + ' on ttys001', 'login');
     systemInfo();
     filenames(fs, []);
-    line('Type help to explore or click me.png to view my photo. This is a read-only virtual filesystem.', 'instruction');
+    line('Type help to explore or select me.png to view my photo. This is a read-only virtual filesystem.', 'instruction');
     updatePrompt();
+    output.scrollTop = 0;

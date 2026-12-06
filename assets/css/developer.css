@@ -4,3 +4,11 @@ main { width:min(900px, calc(100% - 36px)); margin:36px auto 0; line-height:1.65
 main h1,main h2,main h3 { color:#8beaac; }
 main img { max-width:100%; }
 .repo-icon img { border:0; vertical-align:middle; }
+
+@media (max-width: 700px) {
+  main { width: calc(100% - 2rem); margin-top: 1.5rem; overflow-wrap: anywhere; }
+  main h1 { font-size: clamp(1.65rem, 7vw, 2rem); }
+  main h2 { font-size: clamp(1.3rem, 5.5vw, 1.5rem); }
+  main ul { padding-inline-start: 1.4rem; }
+  main li + li { margin-top: 0.65rem; }
+}
