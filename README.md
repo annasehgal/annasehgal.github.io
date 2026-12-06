@@ -31,6 +31,9 @@ The original site code is licensed under the [MIT License](LICENSE). The license
 
 ## To-do
 
+- [ ] Add a functional browser test for the `help` command and navigation alignment across all three views.
+- [ ] Run the browser test in GitHub Actions on pull requests.
+- [ ] Practice networking basics by checking the site's DNS with `dig` and inspecting HTTPS redirects and headers with `curl`.
 - [ ] Add short write-ups for selected projects.
 - [ ] Add a Recent Updates section for project releases and research milestones.
 - [ ] Add a blog for occasional technical notes.
