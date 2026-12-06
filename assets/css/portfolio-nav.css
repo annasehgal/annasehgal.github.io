@@ -39,11 +39,13 @@ html { scrollbar-gutter: stable both-edges; }
   outline-offset: 2px;
 }
 
-.portfolio-nav img {
+.portfolio-nav .academic-icon {
   display: block;
   width: 16px;
   height: 16px;
-  border: 0;
+  flex: none;
+  background-color: currentColor;
+  mask: url('/assets/academic.svg') center / contain no-repeat;
 }
 
 @media (max-width: 480px) {
