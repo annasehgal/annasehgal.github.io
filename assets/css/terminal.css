@@ -42,7 +42,7 @@ body {
 .muted { color: var(--muted); } .error { color: var(--error); }
 .entry { margin: 14px 0 3px; }
 .result { margin: 3px 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
-.ascii-portrait { white-space: pre; overflow-x: auto; font-size: clamp(8px, 2.9vw, 14px); line-height: 1.04; }
+.ascii-portrait { white-space: pre; overflow-x: auto; font-size: clamp(6px, 1.8vw, 9px); line-height: 1.04; }
 .listing { display: flex; flex-wrap: wrap; gap: 5px 20px; margin: 6px 0 12px; }
 .item { border: 0; background: none; padding: 0; text-align: left; font: inherit;
   color: var(--text); cursor: pointer; }
