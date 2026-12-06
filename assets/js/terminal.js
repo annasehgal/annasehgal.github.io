@@ -108,6 +108,7 @@
     const commands = ['help','man','ls','cd','pwd','cat','less','head','tail','tree','find',
       'grep','wc','file','stat','open','date','whoami','id','hostname','uname','echo',
       'history','clear','neofetch','fastfetch','social','projects','research','which','exit'];
+    const pathCommands = ['cd','ls','cat','open','less','head','tail','tree','find','wc','file','stat'];
     const visiblePath = p => p.length ? '~/' + p.join('/') : '~';
     const fullPath = p => HOME + (p.length ? '/' + p.join('/') : '');
     const updatePrompt = () => { prompt.textContent = `annasehgal@portfolio:${visiblePath(cwd)} %`; };
@@ -273,7 +274,7 @@
             'Terminal:    help, man <command>, whoami, id, date, hostname, uname, which\n' +
             '             echo <text>, history, clear, neofetch, fastfetch, exit\n' +
             'Shortcuts:   projects, research\n\n' +
-            'Select blue folders to navigate or select a filename to read it. Use Tab to autocomplete.\n' +
+            'Select blue folders to navigate or select a filename to read it. Use Tab to autocomplete and Shift+Tab to leave the prompt.\n' +
             'This is a safe, read-only virtual terminal, not a real shell.');
           break;
         case 'man':
@@ -381,6 +382,36 @@
       updatePrompt(); scrollOutput();
     }
 
+    function completeInput() {
+      const parts = input.value.match(/^(\s*)(\S+)(?:(\s+)(\S*))?$/);
+      if (!parts) return;
+
+      const [, indent, command, separator, partial] = parts;
+      const name = command.toLowerCase();
+      let before = indent;
+      let matches;
+      if (!separator) {
+        matches = commands.filter(candidate => candidate.startsWith(name));
+      } else {
+        if (!pathCommands.includes(name)) return;
+        const slash = partial.lastIndexOf('/');
+        const folder = partial.slice(0, slash + 1);
+        const prefix = partial.slice(slash + 1);
+        const parent = resolve(folder || '.');
+        if (parent?.node.type !== 'dir') return;
+        before += command + separator + folder;
+        matches = Object.entries(parent.node.entries)
+          .filter(([entry]) => entry.startsWith(prefix))
+          .map(([entry, node]) => entry + (node.type === 'dir' ? '/' : ''));
+      }
+
+      if (matches.length === 1) {
+        input.value = before + matches[0] + (separator ? '' : ' ');
+      } else if (matches.length > 1) {
+        line(matches.sort().join('  '));
+      }
+    }
+
     document.getElementById('shell').addEventListener('submit', e => {
       e.preventDefault(); execute(input.value); input.value = '';
     });
@@ -390,20 +421,9 @@
       } else if (e.key === 'ArrowDown') {
         e.preventDefault(); if (historyPos < history.length - 1) input.value = history[++historyPos];
         else { historyPos = history.length; input.value = ''; }
-      } else if (e.key === 'Tab') {
-        const tokens = input.value.trimStart().split(/\s+/);
-        if (tokens.length !== 2 || !['cd','ls','cat','open','less','head','tail','tree','file','stat'].includes(tokens[0])) return;
-        const partial = tokens[1]; const pos = partial.lastIndexOf('/');
-        const folderPart = pos < 0 ? '' : partial.slice(0, pos+1);
-        const prefix = pos < 0 ? partial : partial.slice(pos+1);
-        const parent = resolve(folderPart || '.');
-        if (!parent || parent.node.type !== 'dir') return;
-        const matches = Object.keys(parent.node.entries).filter(x => x.startsWith(prefix));
-        if (matches.length === 1) {
-          e.preventDefault(); const name = matches[0];
-          input.value = tokens[0] + ' ' + folderPart + name +
-            (parent.node.entries[name].type === 'dir' ? '/' : '');
-        }
+      } else if (e.key === 'Tab' && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey) {
+        e.preventDefault();
+        completeInput();
       }
     });
 
