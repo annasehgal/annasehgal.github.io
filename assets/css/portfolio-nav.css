@@ -1,0 +1,51 @@
+html { scrollbar-gutter: stable both-edges; }
+
+.portfolio-nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 8px;
+  background: var(--nav-background, #0b1017);
+  border-bottom: 1px solid var(--nav-border, #2c3a4a);
+  font: 14px/1.4 "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+.portfolio-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: var(--nav-text, #b8c8d8);
+  text-decoration: none;
+}
+
+.portfolio-nav a[aria-current="page"] {
+  color: var(--nav-current, #8beaac);
+  background: var(--nav-current-background, #1a2834);
+  border-color: var(--nav-border, #2c3a4a);
+}
+
+.portfolio-nav a:focus-visible {
+  outline: 2px solid var(--nav-focus, #86caff);
+  outline-offset: 2px;
+}
+
+.portfolio-nav img {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border: 0;
+}
+
+@media (max-width: 480px) {
+  .portfolio-nav a { padding-inline: 8px; }
+}

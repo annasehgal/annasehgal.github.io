@@ -34,15 +34,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   margin-inline: auto;
 }
 
-.academic-header {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  padding-block: 0.85rem;
-}
+.academic-header { padding-block: 0.45rem; }
 
-.portfolio-nav,
 .section-nav,
 .profile-links {
   display: flex;
@@ -52,7 +45,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   font-size: 0.875rem;
 }
 
-.portfolio-nav a,
+.section-nav { justify-content: center; }
+
 .section-nav a {
   display: inline-flex;
   align-items: center;
@@ -61,19 +55,18 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   text-decoration: none;
 }
 
-.portfolio-nav a:hover,
 .section-nav a:hover { text-decoration: underline; }
 
-.portfolio-nav a[aria-current="page"] {
-  gap: 0.4rem;
-  padding-inline: 0.65rem;
-  border-radius: 0.3rem;
-  background: var(--tint);
-  color: var(--accent);
-  font-weight: 650;
+.portfolio-nav {
+  --nav-background: var(--paper);
+  --nav-text: var(--muted);
+  --nav-border: var(--line);
+  --nav-current: var(--accent);
+  --nav-current-background: var(--tint);
+  --nav-focus: var(--accent);
 }
 
-.portfolio-nav img { width: 1rem; height: 1rem; }
+.academic-content [id] { scroll-margin-top: 5rem; }
 
 .academic-page {
   display: grid;

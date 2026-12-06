@@ -1,8 +1,8 @@
 # Anna Sehgal
 
-Interactive terminal portfolio for GitHub Pages. Static HTML, CSS, and JavaScript; no build step.
+Personal portfolio with an interactive terminal homepage and separate Academic and Developer views. GitHub Pages uses Jekyll to render the Markdown pages.
 
-Run `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://localhost:8000.
+To preview the terminal homepage locally, run `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://localhost:8000.
 
 The ASCII A stays in the header. Use `ls`, then click `me.png` (or run `cat me.png` / `open me.png`) to view the portrait. The image is served from `assets/me.png` and must be included in the published site.
 
@@ -24,3 +24,13 @@ default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-ur
 ```
 
 Deploy the site changes before testing the rule. Confirm the header is present on the live homepage, then check the browser console while trying `help`, `ls`, and `cat me.png` and visiting the Developer, Academic, and 404 pages. Use the browser console for this trial. The rule has no reporting endpoint.
+
+## License
+
+The original site code is licensed under the [MIT License](LICENSE). The license excludes portfolio text and personal photos, including when embedded in the site code. Third-party materials remain under their own licenses.
+
+## To-do
+
+- [ ] Add short write-ups for selected projects.
+- [ ] Add a Recent Updates section for project releases and research milestones.
+- [ ] Add a blog for occasional technical notes.
