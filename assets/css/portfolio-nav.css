@@ -1,5 +1,12 @@
 html { scrollbar-gutter: stable both-edges; }
 
+.portfolio-footer {
+  padding: 16px;
+  color: var(--muted, #98a9bb);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
 .portfolio-nav {
   position: sticky;
   top: 0;
